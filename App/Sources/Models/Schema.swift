@@ -152,8 +152,10 @@ enum BreezeSchemaV1: VersionedSchema {
         var name: String = ""
         var equipmentRaw: String = Equipment.other.rawValue
         var aliases: [String] = []
-        /// Overrides the equipment's default weight step, in the account unit.
-        var weightStep: Double?
+        /// Overrides the equipment's default weight step, in `weightStepUnitRaw`.
+        private(set) var weightStep: Double?
+        /// The `WeightUnit` raw value `weightStep` was set in.
+        private(set) var weightStepUnitRaw: String?
         var createdAt: Date = Date.distantPast
 
         init(name: String, equipment: Equipment, createdAt: Date) {
@@ -171,6 +173,16 @@ enum BreezeSchemaV1: VersionedSchema {
         var catalogExercise: CatalogExercise {
             CatalogExercise(id: exerciseID, name: name, equipment: equipment, aliases: aliases)
         }
+
+        func setWeightStep(_ step: Double?, unit: WeightUnit) {
+            weightStep = step
+            weightStepUnitRaw = step == nil ? nil : unit.rawValue
+        }
+
+        func weightStep(in unit: WeightUnit) -> Double {
+            equipment.step(
+                in: unit, override: weightStep, overrideUnit: weightStepUnitRaw.flatMap(WeightUnit.init(rawValue:)))
+        }
     }
 
     /// User additions to a built-in exercise: extra aliases and a weight step
@@ -179,12 +191,25 @@ enum BreezeSchemaV1: VersionedSchema {
     @Model final class ExerciseOverlay {
         var exerciseID: String = ""
         var aliases: [String] = []
-        var weightStep: Double?
+        /// Overrides the equipment's default weight step, in `weightStepUnitRaw`.
+        private(set) var weightStep: Double?
+        /// The `WeightUnit` raw value `weightStep` was set in.
+        private(set) var weightStepUnitRaw: String?
         var updatedAt: Date = Date.distantPast
 
         init(exerciseID: String, updatedAt: Date) {
             self.exerciseID = exerciseID
             self.updatedAt = updatedAt
+        }
+
+        func setWeightStep(_ step: Double?, unit: WeightUnit) {
+            weightStep = step
+            weightStepUnitRaw = step == nil ? nil : unit.rawValue
+        }
+
+        func weightStep(for equipment: Equipment, in unit: WeightUnit) -> Double {
+            equipment.step(
+                in: unit, override: weightStep, overrideUnit: weightStepUnitRaw.flatMap(WeightUnit.init(rawValue:)))
         }
     }
 }

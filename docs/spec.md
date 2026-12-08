@@ -62,6 +62,7 @@ The data model must not block these, but none of them ship in v1:
 - Equipment types: barbell, dumbbell, machine, cable, bodyweight, other.
 - Each equipment type has a default weight step, editable in Settings.
 - Each exercise can override its weight step.
+  The override is stored with the unit it was set in, and resets to the equipment default when the account unit changes.
 
 ### Units and weights
 

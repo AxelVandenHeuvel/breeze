@@ -29,6 +29,7 @@ jobs:
         run: xcodegen generate
 
       - name: Build and test
+        shell: bash
         run: |
           device="$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [0-9]+( Pro)?' )"
           echo "Testing on $device"
@@ -38,4 +39,4 @@ jobs:
             -destination "platform=iOS Simulator,name=$device" \
             CODE_SIGNING_ALLOWED=NO \
             BREEZE_ICLOUD_SYNC=NO \
-            | xcbeautify || exit "${PIPESTATUS[0]}"
+            | xcbeautify

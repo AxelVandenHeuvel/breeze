@@ -40,4 +40,21 @@ struct SetAttributesTests {
         #expect(Equipment.barbell.defaultStep(in: .kilograms) == 2.5)
         #expect(Equipment.dumbbell.defaultStep(in: .kilograms) == 2)
     }
+
+    @Test func stepOverrideAppliesInItsOwnUnit() {
+        #expect(Equipment.dumbbell.step(in: .pounds, override: 2.5, overrideUnit: .pounds) == 2.5)
+    }
+
+    @Test func stepOverrideResetsWhenAccountUnitChanges() {
+        #expect(Equipment.dumbbell.step(in: .kilograms, override: 2.5, overrideUnit: .pounds) == 2)
+    }
+
+    @Test func stepOverrideWithoutUnitIsIgnored() {
+        #expect(Equipment.dumbbell.step(in: .pounds, override: 2.5, overrideUnit: nil) == 5)
+    }
+
+    @Test func noStepOverrideUsesEquipmentDefault() {
+        #expect(Equipment.barbell.step(in: .kilograms, override: nil, overrideUnit: nil) == 2.5)
+        #expect(Equipment.cable.step(in: .pounds, override: nil, overrideUnit: nil) == 5)
+    }
 }
