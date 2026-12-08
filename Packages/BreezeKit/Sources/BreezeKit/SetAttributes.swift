@@ -19,9 +19,10 @@ public enum Equipment: String, Codable, CaseIterable, Sendable {
 
     /// The effective weight step in the account unit.
     ///
-    /// An override applies only in the unit it was set in. Gym increments do
-    /// not convert neatly between units, so after the account unit changes the
-    /// step falls back to the equipment default for the new unit.
+    /// An override applies only while the account unit matches the unit it
+    /// was set in. Gym increments do not convert neatly between units, so in
+    /// any other unit the step falls back to the equipment default, and the
+    /// override applies again if the account unit switches back.
     public func step(in unit: WeightUnit, override: Double?, overrideUnit: WeightUnit?) -> Double {
         guard let override, overrideUnit == unit else { return defaultStep(in: unit) }
         return override

@@ -31,7 +31,8 @@ jobs:
       - name: Build and test
         shell: bash
         run: |
-          device="$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [0-9]+( Pro)?' )"
+          devices="$(xcrun simctl list devices available)"
+          device="$(grep -m1 -oE 'iPhone [0-9]+( Pro)?' <<<"$devices")"
           echo "Testing on $device"
           xcodebuild test \
             -project Breeze.xcodeproj \

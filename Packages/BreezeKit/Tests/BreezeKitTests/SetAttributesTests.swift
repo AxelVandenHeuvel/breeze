@@ -49,6 +49,12 @@ struct SetAttributesTests {
         #expect(Equipment.dumbbell.step(in: .kilograms, override: 2.5, overrideUnit: .pounds) == 2)
     }
 
+    @Test func stepOverrideReturnsWhenAccountUnitSwitchesBack() {
+        let equipment = Equipment.dumbbell
+        #expect(equipment.step(in: .kilograms, override: 2.5, overrideUnit: .pounds) == 2)
+        #expect(equipment.step(in: .pounds, override: 2.5, overrideUnit: .pounds) == 2.5)
+    }
+
     @Test func stepOverrideWithoutUnitIsIgnored() {
         #expect(Equipment.dumbbell.step(in: .pounds, override: 2.5, overrideUnit: nil) == 5)
     }
