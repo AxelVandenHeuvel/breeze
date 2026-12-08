@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select newest Xcode
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)"
+
+      - name: Install tools
+        run: brew install xcodegen swiftlint swift-format
+
+      - name: Lint
+        run: |
+          swift-format lint --strict --recursive App UITests Packages/BreezeKit/Sources Packages/BreezeKit/Tests
+          swiftlint lint --strict
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Build and test
+        shell: bash
+        run: |
+          devices="$(xcrun simctl list devices available)"
+          device="$(grep -m1 -oE 'iPhone [0-9]+( Pro)?' <<<"$devices")"
+          echo "Testing on $device"
+          xcodebuild test \
+            -project Breeze.xcodeproj \
+            -scheme Breeze \
+            -destination "platform=iOS Simulator,name=$device" \
+            CODE_SIGNING_ALLOWED=NO \
+            BREEZE_ICLOUD_SYNC=NO \
+            | xcbeautify

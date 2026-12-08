@@ -1,0 +1,1284 @@
+[
+  {
+    "id": "back-squat",
+    "name": "Back Squat",
+    "equipment": "barbell",
+    "aliases": [
+      "Squat",
+      "Barbell Squat",
+      "High Bar Squat",
+      "Low Bar Squat",
+      "ATG Squat"
+    ]
+  },
+  {
+    "id": "front-squat",
+    "name": "Front Squat",
+    "equipment": "barbell",
+    "aliases": [
+      "Barbell Front Squat"
+    ]
+  },
+  {
+    "id": "box-squat",
+    "name": "Box Squat",
+    "equipment": "barbell",
+    "aliases": []
+  },
+  {
+    "id": "pause-squat",
+    "name": "Pause Squat",
+    "equipment": "barbell",
+    "aliases": [
+      "Paused Squat"
+    ]
+  },
+  {
+    "id": "safety-bar-squat",
+    "name": "Safety Bar Squat",
+    "equipment": "barbell",
+    "aliases": [
+      "SSB Squat"
+    ]
+  },
+  {
+    "id": "zercher-squat",
+    "name": "Zercher Squat",
+    "equipment": "barbell",
+    "aliases": []
+  },
+  {
+    "id": "overhead-squat",
+    "name": "Overhead Squat",
+    "equipment": "barbell",
+    "aliases": []
+  },
+  {
+    "id": "goblet-squat",
+    "name": "Goblet Squat",
+    "equipment": "dumbbell",
+    "aliases": [
+      "DB Goblet Squat"
+    ]
+  },
+  {
+    "id": "dumbbell-squat",
+    "name": "Dumbbell Squat",
+    "equipment": "dumbbell",
+    "aliases": [
+      "DB Squat"
+    ]
+  },
+  {
+    "id": "bulgarian-split-squat",
+    "name": "Bulgarian Split Squat",
+    "equipment": "dumbbell",
+    "aliases": [
+      "BSS",
+      "Rear Foot Elevated Split Squat",
+      "RFESS"
+    ]
+  },
+  {
+    "id": "barbell-split-squat",
+    "name": "Barbell Split Squat",
+    "equipment": "barbell",
+    "aliases": []
+  },
+  {
+    "id": "walking-lunge",
+    "name": "Walking Lunge",
+    "equipment": "dumbbell",
+    "aliases": [
+      "Lunges",
+      "DB Walking Lunge"
+    ]
+  },
+  {
+    "id": "reverse-lunge",
+    "name": "Reverse Lunge",
+    "equipment": "dumbbell",
+    "aliases": [
+      "DB Reverse Lunge"
+    ]
+  },
+  {
+    "id": "barbell-lunge",
+    "name": "Barbell Lunge",
+    "equipment": "barbell",
+    "aliases": []
+  },
+  {
+    "id": "step-up",
+    "name": "Step Up",
+    "equipment": "dumbbell",
+    "aliases": [
+      "Dumbbell Step Up",
+      "Box Step Up"
+    ]
+  },
+  {
+    "id": "leg-press",
+    "name": "Leg Press",
+    "equipment": "machine",
+    "aliases": [
+      "Sled Leg Press"
+    ]
+  },
+  {
+    "id": "hack-squat",
+    "name": "Hack Squat",
+    "equipment": "machine",
+    "aliases": [
+      "Machine Hack Squat"
+    ]
+  },
+  {
+    "id": "pendulum-squat",
+    "name": "Pendulum Squat",
+    "equipment": "machine",
+    "aliases": []
+  },
+  {
+    "id": "belt-squat",
+    "name": "Belt Squat",
+    "equipment": "machine",
+    "aliases": []
+  },
+  {
+    "id": "smith-machine-squat",
+    "name": "Smith Machine Squat",
+    "equipment": "machine",
+    "aliases": [
+      "Smith Squat"
+    ]
+  },
+  {
+    "id": "leg-extension",
+    "name": "Leg Extension",
+    "equipment": "machine",
+    "aliases": [
+      "Quad Extension"
+    ]
+  },
+  {
+    "id": "lying-leg-curl",
+    "name": "Lying Leg Curl",
+    "equipment": "machine",
+    "aliases": [
+      "Leg Curl",
+      "Hamstring Curl"
+    ]
+  },
+  {
+    "id": "seated-leg-curl",
+    "name": "Seated Leg Curl",
+    "equipment": "machine",
+    "aliases": []
+  },
+  {
+    "id": "nordic-hamstring-curl",
+    "name": "Nordic Hamstring Curl",
+    "equipment": "bodyweight",
+    "aliases": [
+      "Nordic Curl",
+      "Nordics"
+    ]
+  },
+  {
+    "id": "hip-thrust",
+    "name": "Hip Thrust",
+    "equipment": "barbell",
+    "aliases": [
+      "Barbell Hip Thrust"
+    ]
+  },
+  {
+    "id": "machine-hip-thrust",
+    "name": "Machine Hip Thrust",
+    "equipment": "machine",
+    "aliases": []
+  },
+  {
+    "id": "glute-bridge",
+    "name": "Glute Bridge",
+    "equipment": "barbell",
+    "aliases": [
+      "Barbell Glute Bridge"
+    ]
+  },
+  {
+    "id": "hip-abduction",
+    "name": "Hip Abduction",
+    "equipment": "machine",
+    "aliases": [
+      "Abductor Machine",
+      "Abductors"
+    ]
+  },
+  {
+    "id": "hip-adduction",
+    "name": "Hip Adduction",
+    "equipment": "machine",
+    "aliases": [
+      "Adductor Machine",
+      "Adductors"
+    ]
+  },
+  {
+    "id": "standing-calf-raise",
+    "name": "Standing Calf Raise",
+    "equipment": "machine",
+    "aliases": [
+      "Calf Raise",
+      "Calf Raises"
+    ]
+  },
+  {
+    "id": "seated-calf-raise",
+    "name": "Seated Calf Raise",
+    "equipment": "machine",
+    "aliases": []
+  },
+  {
+    "id": "leg-press-calf-raise",
+    "name": "Leg Press Calf Raise",
+    "equipment": "machine",
+    "aliases": [
+      "Calf Press"
+    ]
+  },
+  {
+    "id": "single-leg-calf-raise",
+    "name": "Single Leg Calf Raise",
+    "equipment": "dumbbell",
+    "aliases": []
+  },
+  {
+    "id": "pistol-squat",
+    "name": "Pistol Squat",
+    "equipment": "bodyweight",
+    "aliases": []
+  },
+  {
+    "id": "sissy-squat",
+    "name": "Sissy Squat",
+    "equipment": "bodyweight",
+    "aliases": []
+  },
+  {
+    "id": "cable-pull-through",
+    "name": "Cable Pull Through",
+    "equipment": "cable",
+    "aliases": [
+      "Pull Through"
+    ]
+  },
+  {
+    "id": "glute-kickback",
+    "name": "Glute Kickback",
+    "equipment": "cable",
+    "aliases": [
+      "Cable Kickback"
+    ]
+  },
+  {
+    "id": "deadlift",
+    "name": "Deadlift",
+    "equipment": "barbell",
+    "aliases": [
+      "Conventional Deadlift",
+      "Barbell Deadlift",
+      "DL"
+    ]
+  },
+  {
+    "id": "sumo-deadlift",
+    "name": "Sumo Deadlift",
+    "equipment": "barbell",
+    "aliases": [
+      "Sumo"
+    ]
+  },
+  {
+    "id": "romanian-deadlift",
+    "name": "Romanian Deadlift",
+    "equipment": "barbell",
+    "aliases": [
+      "RDL",
+      "Barbell RDL"
+    ]
+  },
+  {
+    "id": "dumbbell-romanian-deadlift",
+    "name": "Dumbbell Romanian Deadlift",
+    "equipment": "dumbbell",
+    "aliases": [
+      "DB RDL",
+      "Dumbbell RDL"
+    ]
+  },
+  {
+    "id": "stiff-leg-deadlift",
+    "name": "Stiff Leg Deadlift",
+    "equipment": "barbell",
+    "aliases": [
+      "SLDL",
+      "Stiff Legged Deadlift"
+    ]
+  },
+  {
+    "id": "single-leg-romanian-deadlift",
+    "name": "Single Leg Romanian Deadlift",
+    "equipment": "dumbbell",
+    "aliases": [
+      "Single Leg RDL"
+    ]
+  },
+  {
+    "id": "trap-bar-deadlift",
+    "name": "Trap Bar Deadlift",
+    "equipment": "barbell",
+    "aliases": [
+      "Hex Bar Deadlift"
+    ]
+  },
+  {
+    "id": "deficit-deadlift",
+    "name": "Deficit Deadlift",
+    "equipment": "barbell",
+    "aliases": []
+  },
+  {
+    "id": "rack-pull",
+    "name": "Rack Pull",
+    "equipment": "barbell",
+    "aliases": [
+      "Block Pull"
+    ]
+  },
+  {
+    "id": "paused-deadlift",
+    "name": "Paused Deadlift",
+    "equipment": "barbell",
+    "aliases": [
+      "Pause Deadlift"
+    ]
+  },
+  {
+    "id": "good-morning",
+    "name": "Good Morning",
+    "equipment": "barbell",
+    "aliases": []
+  },
+  {
+    "id": "back-extension",
+    "name": "Back Extension",
+    "equipment": "bodyweight",
+    "aliases": [
+      "Hyperextension",
+      "45 Degree Back Extension"
+    ]
+  },
+  {
+    "id": "reverse-hyperextension",
+    "name": "Reverse Hyperextension",
+    "equipment": "machine",
+    "aliases": [
+      "Reverse Hyper"
+    ]
+  },
+  {
+    "id": "kettlebell-swing",
+    "name": "Kettlebell Swing",
+    "equipment": "other",
+    "aliases": [
+      "KB Swing"
+    ]
+  },
+  {
+    "id": "power-clean",
+    "name": "Power Clean",
+    "equipment": "barbell",
+    "aliases": [
+      "Clean"
+    ]
+  },
+  {
+    "id": "hang-clean",
+    "name": "Hang Clean",
+    "equipment": "barbell",
+    "aliases": []
+  },
+  {
+    "id": "clean-and-jerk",
+    "name": "Clean and Jerk",
+    "equipment": "barbell",
+    "aliases": []
+  },
+  {
+    "id": "snatch",
+    "name": "Snatch",
+    "equipment": "barbell",
+    "aliases": [
+      "Power Snatch"
+    ]
+  },
+  {
+    "id": "bench-press",
+    "name": "Bench Press",
+    "equipment": "barbell",
+    "aliases": [
+      "Bench",
+      "Barbell Bench Press",
+      "Flat Bench",
+      "Flat Bench Press"
+    ]
+  },
+  {
+    "id": "incline-bench-press",
+    "name": "Incline Bench Press",
+    "equipment": "barbell",
+    "aliases": [
+      "Incline Bench",
+      "Incline Barbell Bench Press"
+    ]
+  },
+  {
+    "id": "decline-bench-press",
+    "name": "Decline Bench Press",
+    "equipment": "barbell",
+    "aliases": [
+      "Decline Bench"
+    ]
+  },
+  {
+    "id": "close-grip-bench-press",
+    "name": "Close Grip Bench Press",
+    "equipment": "barbell",
+    "aliases": [
+      "CGBP",
+      "Close Grip Bench"
+    ]
+  },
+  {
+    "id": "paused-bench-press",
+    "name": "Paused Bench Press",
+    "equipment": "barbell",
+    "aliases": [
+      "Pause Bench"
+    ]
+  },
+  {
+    "id": "floor-press",
+    "name": "Floor Press",
+    "equipment": "barbell",
+    "aliases": []
+  },
+  {
+    "id": "larsen-press",
+    "name": "Larsen Press",
+    "equipment": "barbell",
+    "aliases": []
+  },
+  {
+    "id": "dumbbell-bench-press",
+    "name": "Dumbbell Bench Press",
+    "equipment": "dumbbell",
+    "aliases": [
+      "DB Bench",
+      "Dumbbell Bench",
+      "DB Bench Press",
+      "Flat Dumbbell Press"
+    ]
+  },
+  {
+    "id": "incline-dumbbell-press",
+    "name": "Incline Dumbbell Press",
+    "equipment": "dumbbell",
+    "aliases": [
+      "Incline DB Press",
+      "Incline Dumbbell Bench Press",
+      "Incline DB Bench"
+    ]
+  },
+  {
+    "id": "decline-dumbbell-press",
+    "name": "Decline Dumbbell Press",
+    "equipment": "dumbbell",
+    "aliases": [
+      "Decline DB Press"
+    ]
+  },
+  {
+    "id": "smith-machine-bench-press",
+    "name": "Smith Machine Bench Press",
+    "equipment": "machine",
+    "aliases": [
+      "Smith Bench"
+    ]
+  },
+  {
+    "id": "smith-machine-incline-press",
+    "name": "Smith Machine Incline Press",
+    "equipment": "machine",
+    "aliases": [
+      "Smith Incline"
+    ]
+  },
+  {
+    "id": "machine-chest-press",
+    "name": "Machine Chest Press",
+    "equipment": "machine",
+    "aliases": [
+      "Chest Press"
+    ]
+  },
+  {
+    "id": "incline-machine-press",
+    "name": "Incline Machine Press",
+    "equipment": "machine",
+    "aliases": []
+  },
+  {
+    "id": "dumbbell-fly",
+    "name": "Dumbbell Fly",
+    "equipment": "dumbbell",
+    "aliases": [
+      "DB Fly",
+      "Dumbbell Flye",
+      "Chest Fly"
+    ]
+  },
+  {
+    "id": "incline-dumbbell-fly",
+    "name": "Incline Dumbbell Fly",
+    "equipment": "dumbbell",
+    "aliases": [
+      "Incline DB Fly"
+    ]
+  },
+  {
+    "id": "cable-fly",
+    "name": "Cable Fly",
+    "equipment": "cable",
+    "aliases": [
+      "Cable Crossover",
+      "Cable Flye"
+    ]
+  },
+  {
+    "id": "low-to-high-cable-fly",
+    "name": "Low to High Cable Fly",
+    "equipment": "cable",
+    "aliases": []
+  },
+  {
+    "id": "pec-deck",
+    "name": "Pec Deck",
+    "equipment": "machine",
+    "aliases": [
+      "Machine Fly",
+      "Pec Fly"
+    ]
+  },
+  {
+    "id": "push-up",
+    "name": "Push Up",
+    "equipment": "bodyweight",
+    "aliases": [
+      "Pushup",
+      "Push-up",
+      "Pushups"
+    ]
+  },
+  {
+    "id": "dip",
+    "name": "Dip",
+    "equipment": "bodyweight",
+    "aliases": [
+      "Chest Dip",
+      "Parallel Bar Dip",
+      "Dips"
+    ]
+  },
+  {
+    "id": "machine-dip",
+    "name": "Machine Dip",
+    "equipment": "machine",
+    "aliases": [
+      "Assisted Dip"
+    ]
+  },
+  {
+    "id": "overhead-press",
+    "name": "Overhead Press",
+    "equipment": "barbell",
+    "aliases": [
+      "OHP",
+      "Military Press",
+      "Standing Press",
+      "Strict Press",
+      "Barbell Overhead Press"
+    ]
+  },
+  {
+    "id": "push-press",
+    "name": "Push Press",
+    "equipment": "barbell",
+    "aliases": []
+  },
+  {
+    "id": "seated-barbell-overhead-press",
+    "name": "Seated Barbell Overhead Press",
+    "equipment": "barbell",
+    "aliases": [
+      "Seated OHP"
+    ]
+  },
+  {
+    "id": "dumbbell-shoulder-press",
+    "name": "Dumbbell Shoulder Press",
+    "equipment": "dumbbell",
+    "aliases": [
+      "DB Shoulder Press",
+      "Seated Dumbbell Press",
+      "DB OHP",
+      "Dumbbell Overhead Press"
+    ]
+  },
+  {
+    "id": "arnold-press",
+    "name": "Arnold Press",
+    "equipment": "dumbbell",
+    "aliases": []
+  },
+  {
+    "id": "machine-shoulder-press",
+    "name": "Machine Shoulder Press",
+    "equipment": "machine",
+    "aliases": [
+      "Shoulder Press Machine"
+    ]
+  },
+  {
+    "id": "smith-machine-shoulder-press",
+    "name": "Smith Machine Shoulder Press",
+    "equipment": "machine",
+    "aliases": [
+      "Smith Shoulder Press"
+    ]
+  },
+  {
+    "id": "landmine-press",
+    "name": "Landmine Press",
+    "equipment": "barbell",
+    "aliases": []
+  },
+  {
+    "id": "z-press",
+    "name": "Z Press",
+    "equipment": "barbell",
+    "aliases": []
+  },
+  {
+    "id": "handstand-push-up",
+    "name": "Handstand Push Up",
+    "equipment": "bodyweight",
+    "aliases": [
+      "HSPU"
+    ]
+  },
+  {
+    "id": "pike-push-up",
+    "name": "Pike Push Up",
+    "equipment": "bodyweight",
+    "aliases": []
+  },
+  {
+    "id": "lateral-raise",
+    "name": "Lateral Raise",
+    "equipment": "dumbbell",
+    "aliases": [
+      "Side Raise",
+      "Lateral Raises",
+      "Side Lateral Raise",
+      "DB Lateral Raise"
+    ]
+  },
+  {
+    "id": "cable-lateral-raise",
+    "name": "Cable Lateral Raise",
+    "equipment": "cable",
+    "aliases": []
+  },
+  {
+    "id": "machine-lateral-raise",
+    "name": "Machine Lateral Raise",
+    "equipment": "machine",
+    "aliases": []
+  },
+  {
+    "id": "front-raise",
+    "name": "Front Raise",
+    "equipment": "dumbbell",
+    "aliases": [
+      "DB Front Raise"
+    ]
+  },
+  {
+    "id": "rear-delt-fly",
+    "name": "Rear Delt Fly",
+    "equipment": "dumbbell",
+    "aliases": [
+      "Reverse Fly",
+      "Bent Over Reverse Fly",
+      "Rear Delt Raise"
+    ]
+  },
+  {
+    "id": "reverse-pec-deck",
+    "name": "Reverse Pec Deck",
+    "equipment": "machine",
+    "aliases": [
+      "Rear Delt Machine",
+      "Reverse Machine Fly"
+    ]
+  },
+  {
+    "id": "face-pull",
+    "name": "Face Pull",
+    "equipment": "cable",
+    "aliases": [
+      "Face Pulls"
+    ]
+  },
+  {
+    "id": "upright-row",
+    "name": "Upright Row",
+    "equipment": "barbell",
+    "aliases": []
+  },
+  {
+    "id": "barbell-shrug",
+    "name": "Barbell Shrug",
+    "equipment": "barbell",
+    "aliases": [
+      "Shrug",
+      "Shrugs"
+    ]
+  },
+  {
+    "id": "dumbbell-shrug",
+    "name": "Dumbbell Shrug",
+    "equipment": "dumbbell",
+    "aliases": [
+      "DB Shrug"
+    ]
+  },
+  {
+    "id": "pull-up",
+    "name": "Pull Up",
+    "equipment": "bodyweight",
+    "aliases": [
+      "Pullup",
+      "Pull-up",
+      "Pullups"
+    ]
+  },
+  {
+    "id": "chin-up",
+    "name": "Chin Up",
+    "equipment": "bodyweight",
+    "aliases": [
+      "Chinup",
+      "Chin-up",
+      "Chinups"
+    ]
+  },
+  {
+    "id": "neutral-grip-pull-up",
+    "name": "Neutral Grip Pull Up",
+    "equipment": "bodyweight",
+    "aliases": []
+  },
+  {
+    "id": "assisted-pull-up",
+    "name": "Assisted Pull Up",
+    "equipment": "machine",
+    "aliases": [
+      "Assisted Pullup"
+    ]
+  },
+  {
+    "id": "lat-pulldown",
+    "name": "Lat Pulldown",
+    "equipment": "cable",
+    "aliases": [
+      "Pulldown",
+      "Wide Grip Pulldown",
+      "Lat Pull Down"
+    ]
+  },
+  {
+    "id": "close-grip-lat-pulldown",
+    "name": "Close Grip Lat Pulldown",
+    "equipment": "cable",
+    "aliases": [
+      "Close Grip Pulldown",
+      "V Bar Pulldown"
+    ]
+  },
+  {
+    "id": "single-arm-lat-pulldown",
+    "name": "Single Arm Lat Pulldown",
+    "equipment": "cable",
+    "aliases": []
+  },
+  {
+    "id": "straight-arm-pulldown",
+    "name": "Straight Arm Pulldown",
+    "equipment": "cable",
+    "aliases": [
+      "Straight Arm Pushdown",
+      "Lat Prayer"
+    ]
+  },
+  {
+    "id": "machine-pulldown",
+    "name": "Machine Pulldown",
+    "equipment": "machine",
+    "aliases": []
+  },
+  {
+    "id": "barbell-row",
+    "name": "Barbell Row",
+    "equipment": "barbell",
+    "aliases": [
+      "Bent Over Row",
+      "BB Row",
+      "Bent Over Barbell Row"
+    ]
+  },
+  {
+    "id": "pendlay-row",
+    "name": "Pendlay Row",
+    "equipment": "barbell",
+    "aliases": []
+  },
+  {
+    "id": "yates-row",
+    "name": "Yates Row",
+    "equipment": "barbell",
+    "aliases": []
+  },
+  {
+    "id": "t-bar-row",
+    "name": "T Bar Row",
+    "equipment": "barbell",
+    "aliases": [
+      "T-Bar Row"
+    ]
+  },
+  {
+    "id": "seal-row",
+    "name": "Seal Row",
+    "equipment": "barbell",
+    "aliases": []
+  },
+  {
+    "id": "dumbbell-row",
+    "name": "Dumbbell Row",
+    "equipment": "dumbbell",
+    "aliases": [
+      "DB Row",
+      "One Arm Dumbbell Row",
+      "Single Arm Dumbbell Row"
+    ]
+  },
+  {
+    "id": "chest-supported-dumbbell-row",
+    "name": "Chest Supported Dumbbell Row",
+    "equipment": "dumbbell",
+    "aliases": [
+      "Incline Dumbbell Row",
+      "Chest Supported Row"
+    ]
+  },
+  {
+    "id": "kroc-row",
+    "name": "Kroc Row",
+    "equipment": "dumbbell",
+    "aliases": []
+  },
+  {
+    "id": "seated-cable-row",
+    "name": "Seated Cable Row",
+    "equipment": "cable",
+    "aliases": [
+      "Cable Row",
+      "Seated Row",
+      "Low Row"
+    ]
+  },
+  {
+    "id": "single-arm-cable-row",
+    "name": "Single Arm Cable Row",
+    "equipment": "cable",
+    "aliases": []
+  },
+  {
+    "id": "machine-row",
+    "name": "Machine Row",
+    "equipment": "machine",
+    "aliases": [
+      "Seated Machine Row"
+    ]
+  },
+  {
+    "id": "chest-supported-machine-row",
+    "name": "Chest Supported Machine Row",
+    "equipment": "machine",
+    "aliases": [
+      "Chest Supported T Bar Row"
+    ]
+  },
+  {
+    "id": "meadows-row",
+    "name": "Meadows Row",
+    "equipment": "barbell",
+    "aliases": []
+  },
+  {
+    "id": "inverted-row",
+    "name": "Inverted Row",
+    "equipment": "bodyweight",
+    "aliases": [
+      "Bodyweight Row",
+      "Australian Pull Up"
+    ]
+  },
+  {
+    "id": "barbell-curl",
+    "name": "Barbell Curl",
+    "equipment": "barbell",
+    "aliases": [
+      "Curl",
+      "BB Curl",
+      "Bicep Curl"
+    ]
+  },
+  {
+    "id": "ez-bar-curl",
+    "name": "EZ Bar Curl",
+    "equipment": "barbell",
+    "aliases": [
+      "EZ Curl"
+    ]
+  },
+  {
+    "id": "dumbbell-curl",
+    "name": "Dumbbell Curl",
+    "equipment": "dumbbell",
+    "aliases": [
+      "DB Curl",
+      "Dumbbell Bicep Curl"
+    ]
+  },
+  {
+    "id": "hammer-curl",
+    "name": "Hammer Curl",
+    "equipment": "dumbbell",
+    "aliases": [
+      "DB Hammer Curl"
+    ]
+  },
+  {
+    "id": "incline-dumbbell-curl",
+    "name": "Incline Dumbbell Curl",
+    "equipment": "dumbbell",
+    "aliases": [
+      "Incline Curl"
+    ]
+  },
+  {
+    "id": "preacher-curl",
+    "name": "Preacher Curl",
+    "equipment": "barbell",
+    "aliases": [
+      "EZ Bar Preacher Curl"
+    ]
+  },
+  {
+    "id": "machine-preacher-curl",
+    "name": "Machine Preacher Curl",
+    "equipment": "machine",
+    "aliases": []
+  },
+  {
+    "id": "concentration-curl",
+    "name": "Concentration Curl",
+    "equipment": "dumbbell",
+    "aliases": []
+  },
+  {
+    "id": "cable-curl",
+    "name": "Cable Curl",
+    "equipment": "cable",
+    "aliases": [
+      "Cable Bicep Curl"
+    ]
+  },
+  {
+    "id": "bayesian-curl",
+    "name": "Bayesian Curl",
+    "equipment": "cable",
+    "aliases": []
+  },
+  {
+    "id": "spider-curl",
+    "name": "Spider Curl",
+    "equipment": "dumbbell",
+    "aliases": []
+  },
+  {
+    "id": "reverse-curl",
+    "name": "Reverse Curl",
+    "equipment": "barbell",
+    "aliases": []
+  },
+  {
+    "id": "triceps-pushdown",
+    "name": "Triceps Pushdown",
+    "equipment": "cable",
+    "aliases": [
+      "Tricep Pushdown",
+      "Rope Pushdown",
+      "Pushdown",
+      "Cable Pushdown"
+    ]
+  },
+  {
+    "id": "overhead-cable-triceps-extension",
+    "name": "Overhead Cable Triceps Extension",
+    "equipment": "cable",
+    "aliases": [
+      "Overhead Tricep Extension",
+      "Cable Overhead Extension"
+    ]
+  },
+  {
+    "id": "skull-crusher",
+    "name": "Skull Crusher",
+    "equipment": "barbell",
+    "aliases": [
+      "Lying Triceps Extension",
+      "Skullcrusher",
+      "Skull Crushers"
+    ]
+  },
+  {
+    "id": "dumbbell-overhead-triceps-extension",
+    "name": "Dumbbell Overhead Triceps Extension",
+    "equipment": "dumbbell",
+    "aliases": [
+      "DB Overhead Extension",
+      "French Press"
+    ]
+  },
+  {
+    "id": "dumbbell-skull-crusher",
+    "name": "Dumbbell Skull Crusher",
+    "equipment": "dumbbell",
+    "aliases": []
+  },
+  {
+    "id": "triceps-kickback",
+    "name": "Triceps Kickback",
+    "equipment": "dumbbell",
+    "aliases": [
+      "Tricep Kickback"
+    ]
+  },
+  {
+    "id": "machine-triceps-extension",
+    "name": "Machine Triceps Extension",
+    "equipment": "machine",
+    "aliases": []
+  },
+  {
+    "id": "jm-press",
+    "name": "JM Press",
+    "equipment": "barbell",
+    "aliases": []
+  },
+  {
+    "id": "bench-dip",
+    "name": "Bench Dip",
+    "equipment": "bodyweight",
+    "aliases": [
+      "Tricep Dip"
+    ]
+  },
+  {
+    "id": "wrist-curl",
+    "name": "Wrist Curl",
+    "equipment": "dumbbell",
+    "aliases": []
+  },
+  {
+    "id": "reverse-wrist-curl",
+    "name": "Reverse Wrist Curl",
+    "equipment": "dumbbell",
+    "aliases": []
+  },
+  {
+    "id": "plank",
+    "name": "Plank",
+    "equipment": "bodyweight",
+    "aliases": []
+  },
+  {
+    "id": "side-plank",
+    "name": "Side Plank",
+    "equipment": "bodyweight",
+    "aliases": []
+  },
+  {
+    "id": "crunch",
+    "name": "Crunch",
+    "equipment": "bodyweight",
+    "aliases": [
+      "Crunches"
+    ]
+  },
+  {
+    "id": "cable-crunch",
+    "name": "Cable Crunch",
+    "equipment": "cable",
+    "aliases": [
+      "Kneeling Cable Crunch"
+    ]
+  },
+  {
+    "id": "machine-crunch",
+    "name": "Machine Crunch",
+    "equipment": "machine",
+    "aliases": [
+      "Ab Crunch Machine"
+    ]
+  },
+  {
+    "id": "hanging-leg-raise",
+    "name": "Hanging Leg Raise",
+    "equipment": "bodyweight",
+    "aliases": [
+      "Leg Raise",
+      "Hanging Knee Raise"
+    ]
+  },
+  {
+    "id": "captain-s-chair-leg-raise",
+    "name": "Captain's Chair Leg Raise",
+    "equipment": "bodyweight",
+    "aliases": [
+      "Captains Chair"
+    ]
+  },
+  {
+    "id": "lying-leg-raise",
+    "name": "Lying Leg Raise",
+    "equipment": "bodyweight",
+    "aliases": []
+  },
+  {
+    "id": "ab-wheel-rollout",
+    "name": "Ab Wheel Rollout",
+    "equipment": "other",
+    "aliases": [
+      "Ab Rollout",
+      "Ab Wheel"
+    ]
+  },
+  {
+    "id": "russian-twist",
+    "name": "Russian Twist",
+    "equipment": "bodyweight",
+    "aliases": []
+  },
+  {
+    "id": "pallof-press",
+    "name": "Pallof Press",
+    "equipment": "cable",
+    "aliases": []
+  },
+  {
+    "id": "decline-sit-up",
+    "name": "Decline Sit Up",
+    "equipment": "bodyweight",
+    "aliases": [
+      "Sit Up",
+      "Situp"
+    ]
+  },
+  {
+    "id": "dead-bug",
+    "name": "Dead Bug",
+    "equipment": "bodyweight",
+    "aliases": []
+  },
+  {
+    "id": "cable-woodchopper",
+    "name": "Cable Woodchopper",
+    "equipment": "cable",
+    "aliases": [
+      "Woodchop",
+      "Wood Chopper"
+    ]
+  },
+  {
+    "id": "farmer-s-carry",
+    "name": "Farmer's Carry",
+    "equipment": "dumbbell",
+    "aliases": [
+      "Farmers Walk",
+      "Farmer Carry"
+    ]
+  },
+  {
+    "id": "suitcase-carry",
+    "name": "Suitcase Carry",
+    "equipment": "dumbbell",
+    "aliases": []
+  },
+  {
+    "id": "sled-push",
+    "name": "Sled Push",
+    "equipment": "other",
+    "aliases": [
+      "Prowler Push"
+    ]
+  },
+  {
+    "id": "sled-pull",
+    "name": "Sled Pull",
+    "equipment": "other",
+    "aliases": []
+  },
+  {
+    "id": "turkish-get-up",
+    "name": "Turkish Get Up",
+    "equipment": "other",
+    "aliases": [
+      "TGU"
+    ]
+  },
+  {
+    "id": "kettlebell-goblet-squat",
+    "name": "Kettlebell Goblet Squat",
+    "equipment": "other",
+    "aliases": [
+      "KB Goblet Squat"
+    ]
+  }
+]

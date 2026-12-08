@@ -1,0 +1,91 @@
+name: Breeze
+
+options:
+  bundleIdPrefix: com.axelvandenheuvel
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+    GCC_TREAT_WARNINGS_AS_ERRORS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    DEVELOPMENT_TEAM: UR4846WBRP
+
+packages:
+  BreezeKit:
+    path: Packages/BreezeKit
+
+targets:
+  Breeze:
+    type: application
+    platform: iOS
+    sources:
+      - App/Sources
+      - App/Resources
+    dependencies:
+      - package: BreezeKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.axelvandenheuvel.breeze
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        # iCloud sync needs a signed build with the CloudKit entitlement.
+        # Unsigned builds (CODE_SIGNING_ALLOWED=NO) must pass BREEZE_ICLOUD_SYNC=NO.
+        BREEZE_ICLOUD_SYNC: YES
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Breeze
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        # CloudKit pushes changes from other devices via silent notifications.
+        UIBackgroundModes:
+          - remote-notification
+        ITSAppUsesNonExemptEncryption: false
+        BreezeICloudSync: $(BREEZE_ICLOUD_SYNC)
+    entitlements:
+      path: App/Breeze.entitlements
+      properties:
+        aps-environment: development
+        com.apple.developer.icloud-container-identifiers:
+          - iCloud.com.axelvandenheuvel.breeze
+        com.apple.developer.icloud-services:
+          - CloudKit
+
+  BreezeUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+    dependencies:
+      - target: Breeze
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.axelvandenheuvel.breeze.uitests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  Breeze:
+    build:
+      targets:
+        Breeze: all
+    test:
+      gatherCoverageData: true
+      targets:
+        - package: BreezeKit/BreezeKitTests
+        - BreezeUITests
