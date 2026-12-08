@@ -57,8 +57,8 @@ The data model must not block these, but none of them ship in v1:
 - The built-in catalog is never copied into SwiftData.
   Copying it would create duplicates across devices because CloudKit cannot enforce uniqueness.
 - User data that syncs:
-  - Custom exercises: name, equipment type, alternative names.
-  - Extra alternative names added to built-in exercises, stored as overlays keyed by the built-in ID.
+  - Custom exercises: name, equipment type, alternative names, optional weight step override.
+  - Extra alternative names and weight step overrides for built-in exercises, stored as overlays keyed by the built-in ID.
 - Equipment types: barbell, dumbbell, machine, cable, bodyweight, other.
 - Each equipment type has a default weight step, editable in Settings.
 - Each exercise can override its weight step.
