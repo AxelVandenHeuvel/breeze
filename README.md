@@ -23,7 +23,14 @@ xcodegen generate
 open Breeze.xcodeproj
 ```
 
-To run on a device, set your team in `DEVELOPMENT_TEAM` in `project.yml` and create the `iCloud.com.axelvandenheuvel.breeze` CloudKit container in your developer account.
+Signing uses the team in `DEVELOPMENT_TEAM` in `project.yml`, with automatic signing and the `iCloud.com.axelvandenheuvel.breeze` CloudKit container.
+
+Unsigned builds have no iCloud entitlement, and CloudKit terminates a process without it.
+Build them with `BREEZE_ICLOUD_SYNC=NO` so the app keeps its data on-device instead:
+
+```bash
+xcodebuild build -scheme Breeze -destination "platform=iOS Simulator,name=iPhone 17" CODE_SIGNING_ALLOWED=NO BREEZE_ICLOUD_SYNC=NO
+```
 
 ## Checks
 

@@ -18,8 +18,7 @@ settings:
     CURRENT_PROJECT_VERSION: "1"
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     SWIFT_EMIT_LOC_STRINGS: YES
-    # Set your Apple Developer team ID here (or in Xcode) to run on a device.
-    DEVELOPMENT_TEAM: ""
+    DEVELOPMENT_TEAM: UR4846WBRP
 
 packages:
   BreezeKit:
@@ -40,6 +39,9 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        # iCloud sync needs a signed build with the CloudKit entitlement.
+        # Unsigned builds (CODE_SIGNING_ALLOWED=NO) must pass BREEZE_ICLOUD_SYNC=NO.
+        BREEZE_ICLOUD_SYNC: YES
     info:
       path: App/Info.plist
       properties:
@@ -55,6 +57,7 @@ targets:
         UIBackgroundModes:
           - remote-notification
         ITSAppUsesNonExemptEncryption: false
+        BreezeICloudSync: $(BREEZE_ICLOUD_SYNC)
     entitlements:
       path: App/Breeze.entitlements
       properties:
