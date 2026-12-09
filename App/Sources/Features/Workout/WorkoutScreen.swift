@@ -60,11 +60,7 @@ struct WorkoutScreen: View {
         } message: {
             Text("All of its exercises and sets will be deleted.")
         }
-        .alert(session.alert?.title ?? "", isPresented: isShowingAlert, presenting: session.alert) { _ in
-            Button("OK", role: .cancel) {}
-        } message: { alert in
-            Text(alert.message)
-        }
+        .sessionAlert($session.alert)
         .onAppear(perform: configure)
         .onChange(of: library) { configure() }
         .onChange(of: unit) { configure() }
@@ -133,11 +129,21 @@ struct WorkoutScreen: View {
         }
     }
 
+    /// The times, plus the day for a workout that didn't start today.
     private var subtitle: String {
-        guard let workout = session.workout else { return String(localized: "Starts when you log a set") }
+        guard let workout = session.workout else {
+            guard let day = session.draftDay else { return String(localized: "Starts when you log a set") }
+            return String(localized: "\(SetFormat.day(day)) · Saves when you log a set")
+        }
         let start = workout.startedAt.formatted(date: .omitted, time: .shortened)
-        guard let end = workout.endedAt else { return String(localized: "Started \(start)") }
-        return "\(start) – \(end.formatted(date: .omitted, time: .shortened))"
+        let times: String =
+            switch workout.endedAt {
+            case nil: String(localized: "Started \(start)")
+            case let end? where end.timeIntervalSince(workout.startedAt) < 60: start
+            case let end?: "\(start) – \(end.formatted(date: .omitted, time: .shortened))"
+            }
+        guard !Calendar.current.isDateInToday(workout.startedAt) else { return times }
+        return "\(SetFormat.day(workout.startedAt)) · \(times)"
     }
 
     private var removalTitle: String {
@@ -146,10 +152,6 @@ struct WorkoutScreen: View {
 
     private var isConfirmingRemoval: Binding<Bool> {
         Binding(get: { exercisePendingRemoval != nil }, set: { if !$0 { exercisePendingRemoval = nil } })
-    }
-
-    private var isShowingAlert: Binding<Bool> {
-        Binding(get: { session.alert != nil }, set: { if !$0 { session.alert = nil } })
     }
 
     /// Exercises with sets need a confirmation; empty ones go right away.
@@ -166,10 +168,26 @@ struct WorkoutScreen: View {
     }
 }
 
+extension View {
+    /// Shows a session problem with an OK button.
+    func sessionAlert(_ alert: Binding<SessionAlert?>) -> some View {
+        self.alert(
+            alert.wrappedValue?.title ?? "",
+            isPresented: Binding(get: { alert.wrappedValue != nil }, set: { if !$0 { alert.wrappedValue = nil } }),
+            presenting: alert.wrappedValue
+        ) { _ in
+            Button("OK", role: .cancel) {}
+        } message: { alert in
+            Text(alert.message)
+        }
+    }
+}
+
 extension SessionAlert {
     fileprivate var title: String {
         switch self {
-        case .dayFull: String(localized: "That's four workouts today")
+        case .dayFull: String(localized: "That day is full")
+        case .futureDay: String(localized: "That day hasn't happened yet")
         case .saveFailed: String(localized: "Couldn't save")
         }
     }
@@ -179,7 +197,8 @@ extension SessionAlert {
         case .dayFull:
             String(
                 localized:
-                    "A day holds up to \(WorkoutRules.maxWorkoutsPerDay) workouts. Add this to one of today's instead.")
+                    "A day holds up to \(WorkoutRules.maxWorkoutsPerDay) workouts. Add this to one of that day's workouts instead.")
+        case .futureDay: String(localized: "Workouts can go on today or an earlier day.")
         case .saveFailed: String(localized: "Something went wrong saving that change. Please try again.")
         }
     }

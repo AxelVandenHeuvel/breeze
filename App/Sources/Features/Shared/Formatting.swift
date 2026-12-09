@@ -22,13 +22,16 @@ enum SetFormat {
         "\(weight(set.weight, unit: unit, step: step, equipment: equipment)) × \(set.reps)"
     }
 
-    /// "Today", "Yesterday", or a short date such as "Tue, Dec 1".
+    /// "Today", "Yesterday", or a short date such as "Tue, Dec 1", with the
+    /// year when it isn't this year: "Mon, Dec 1, 2025".
     static func day(_ date: Date, now: Date = .now, calendar: Calendar = .current) -> String {
         if calendar.isDate(date, inSameDayAs: now) { return String(localized: "Today") }
         if let yesterday = calendar.date(byAdding: .day, value: -1, to: now), calendar.isDate(date, inSameDayAs: yesterday) {
             return String(localized: "Yesterday")
         }
-        return date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day())
+        let style = Date.FormatStyle.dateTime.weekday(.abbreviated).month(.abbreviated).day()
+        if calendar.isDate(date, equalTo: now, toGranularity: .year) { return date.formatted(style) }
+        return date.formatted(style.year())
     }
 
     /// "225 lb × 8".

@@ -69,10 +69,12 @@ private struct TodayContent: View {
                     // The live workout is adopted on the next update.
                     Color.clear
                 } else {
-                    TodayEmptyState(
-                        earlier: earlier, isDayFull: isDayFull,
+                    DayStartView(
+                        workouts: earlier, sectionTitle: "Earlier today", isDayFull: isDayFull,
                         onStartTemplate: { choosingTemplate = true },
-                        onAddMovement: { addingExercise = true })
+                        onAddMovement: { addingExercise = true }
+                    )
+                    .navigationTitle("Today")
                 }
             }
             .navigationDestination(for: Workout.self) { PastWorkoutView(workout: $0) }
@@ -86,26 +88,18 @@ private struct TodayContent: View {
             StartTemplateSheet { template in
                 do {
                     session = WorkoutSession(workout: try WorkoutStore(context: context).startWorkout(from: template))
-                } catch WorkoutStoreError.dayFull {
-                    alert = .dayFull
                 } catch {
-                    alert = .saveFailed
+                    alert = SessionAlert(error)
                 }
             }
         }
-        .alert(item: $alert) { alert in
-            switch alert {
-            case .dayFull: Alert(title: Text("That's four workouts today"))
-            case .saveFailed: Alert(title: Text("Couldn't start the workout"), message: Text("Please try again."))
-            }
-        }
+        .sessionAlert($alert)
         .onChange(of: live?.persistentModelID, initial: true) { sync() }
         .onChange(of: session?.isClosed) { sync() }
     }
 
     private var suggestions: [String] {
-        let history = (try? WorkoutStore(context: context).recentHistory()) ?? []
-        return ExerciseSuggestions.suggest(current: nil, history: history, excluding: [])
+        WorkoutStore(context: context).exerciseSuggestions(current: nil, excluding: [])
     }
 
     /// Keeps the session in step with the live workout: adopt a live workout,
@@ -124,75 +118,6 @@ private struct TodayContent: View {
         } else if let workout = session?.workout, workout.modelContext == nil || !workout.isLive {
             session = nil
         }
-    }
-}
-
-/// Today with no live workout: earlier workouts, then big thumb-zone buttons.
-private struct TodayEmptyState: View {
-    let earlier: [Workout]
-    let isDayFull: Bool
-    let onStartTemplate: () -> Void
-    let onAddMovement: () -> Void
-
-    var body: some View {
-        VStack(spacing: 0) {
-            if earlier.isEmpty {
-                ContentUnavailableView {
-                    Label("Ready when you are", systemImage: "figure.strengthtraining.traditional")
-                } description: {
-                    Text("Start from a template or add your first movement.")
-                }
-            } else {
-                List {
-                    Section("Earlier today") {
-                        ForEach(earlier) { workout in
-                            NavigationLink(value: workout) { WorkoutSummaryRow(workout: workout) }
-                        }
-                    }
-                }
-                .listStyle(.insetGrouped)
-            }
-
-            VStack(spacing: 12) {
-                if isDayFull {
-                    Text("That's \(WorkoutRules.maxWorkoutsPerDay) workouts today, the daily limit. Add to one above.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
-                        .padding(.bottom, 8)
-                } else {
-                    Button(action: onStartTemplate) {
-                        Label("Start template", systemImage: "list.bullet.rectangle")
-                            .font(.title3.weight(.semibold))
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    }
-                    .buttonStyle(.bordered)
-                    .buttonBorderShape(.capsule)
-                    .frame(height: 60)
-                    .accessibilityIdentifier("startTemplateButton")
-
-                    HStack(spacing: 10) {
-                        Button(action: onAddMovement) {
-                            Label("Add movement", systemImage: "plus")
-                                .font(.title3.weight(.semibold))
-                                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .buttonBorderShape(.capsule)
-                        .accessibilityIdentifier("addMovementButton")
-
-                        MicButton()
-                            .frame(width: 76)
-                    }
-                    .frame(height: 60)
-                }
-            }
-            .padding(.horizontal)
-            .padding(.bottom, 12)
-        }
-        // Match the grouped list so the buttons don't sit on a separate band.
-        .background(earlier.isEmpty ? Color(.systemBackground) : Color(.systemGroupedBackground))
-        .navigationTitle("Today")
     }
 }
 
@@ -255,13 +180,19 @@ struct WorkoutSummaryRow: View {
     }
 }
 
-/// An earlier workout opened from Today, fully editable.
+/// A workout pushed onto a navigation stack, such as an earlier workout or
+/// one on a day opened from the calendar. Fully editable, and it goes back
+/// once the workout is deleted or a draft is discarded.
 struct PastWorkoutView: View {
     @State private var session: WorkoutSession
     @Environment(\.dismiss) private var dismiss
 
     init(workout: Workout) {
-        _session = State(initialValue: WorkoutSession(workout: workout))
+        self.init(session: WorkoutSession(workout: workout))
+    }
+
+    init(session: WorkoutSession) {
+        _session = State(initialValue: session)
     }
 
     var body: some View {

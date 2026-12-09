@@ -14,6 +14,8 @@ struct SetInput: Equatable {
 enum WorkoutStoreError: Error, Equatable {
     /// The day already holds `WorkoutRules.maxWorkoutsPerDay` workouts.
     case dayFull
+    /// Workouts can only be added to today or an earlier day.
+    case futureDay
 }
 
 /// Reads and changes workouts, entries and sets. Every change is saved
@@ -63,21 +65,48 @@ struct WorkoutStore {
         return try context.fetch(descriptor).map { $0.orderedEntries.map(\.exerciseID) }
     }
 
+    /// Thumb-reachable suggestions for adding a movement, from recent workouts.
+    func exerciseSuggestions(current: String?, excluding: Set<String>) -> [String] {
+        ExerciseSuggestions.suggest(current: current, history: (try? recentHistory()) ?? [], excluding: excluding)
+    }
+
     // MARK: Workout lifecycle
 
-    /// Starts a workout with the given exercises, ending any live workout.
-    /// - Throws: `WorkoutStoreError.dayFull` when today already has the maximum.
-    @discardableResult
-    func startWorkout(exerciseIDs: [String], template: WorkoutTemplate? = nil) throws -> Workout {
+    /// When a workout started now on `day` begins: now for today, otherwise
+    /// the current time of day on that day, so a workout added to an earlier
+    /// day lands on its date.
+    func startDate(on day: Date?) -> Date {
         let date = now()
+        guard let day, !calendar.isDate(day, inSameDayAs: date) else { return date }
+        let time = calendar.dateComponents([.hour, .minute, .second], from: date)
+        return calendar.date(bySettingHour: time.hour ?? 12, minute: time.minute ?? 0, second: time.second ?? 0, of: day)
+            ?? calendar.startOfDay(for: day)
+    }
+
+    /// Starts a workout with the given exercises.
+    ///
+    /// On today (`day` nil or today) the workout is live and any live workout
+    /// ends. On an earlier day it is added as already ended, and the live
+    /// workout carries on.
+    /// - Throws: `WorkoutStoreError.dayFull` when the day already has the
+    ///   maximum, `.futureDay` for a day after today.
+    @discardableResult
+    func startWorkout(exerciseIDs: [String], template: WorkoutTemplate? = nil, on day: Date? = nil) throws -> Workout {
+        let today = now()
+        let date = startDate(on: day)
+        guard calendar.startOfDay(for: date) <= calendar.startOfDay(for: today) else { throw WorkoutStoreError.futureDay }
         guard WorkoutRules.canAddWorkout(toDayWith: try workouts(onDayOf: date).count) else {
             throw WorkoutStoreError.dayFull
         }
-        for live in try liveWorkouts() {
-            live.endedAt = date
+        let isToday = calendar.isDate(date, inSameDayAs: today)
+        if isToday {
+            for live in try liveWorkouts() {
+                live.endedAt = today
+            }
         }
         let workout = Workout(startedAt: date)
         context.insert(workout)
+        if !isToday { workout.endedAt = date }
         workout.template = template
         for (order, id) in exerciseIDs.enumerated() {
             let entry = ExerciseEntry(exerciseID: id, order: order)
@@ -90,8 +119,8 @@ struct WorkoutStore {
 
     /// Applies a template: a new workout with a copy of its exercise list.
     @discardableResult
-    func startWorkout(from template: WorkoutTemplate) throws -> Workout {
-        try startWorkout(exerciseIDs: template.orderedExercises.map(\.exerciseID), template: template)
+    func startWorkout(from template: WorkoutTemplate, on day: Date? = nil) throws -> Workout {
+        try startWorkout(exerciseIDs: template.orderedExercises.map(\.exerciseID), template: template, on: day)
     }
 
     func end(_ workout: Workout) throws {
@@ -167,11 +196,20 @@ struct WorkoutStore {
         let entry = try addExercise(exerciseID, to: workout)
         let order = (entry.orderedSets.last?.order ?? -1) + 1
         let set = LoggedSet(
-            weight: input.weight, reps: input.reps, setType: input.setType, rpe: input.rpe, note: input.note, loggedAt: now(), order: order)
+            weight: input.weight, reps: input.reps, setType: input.setType, rpe: input.rpe, note: input.note,
+            loggedAt: logDate(in: workout), order: order)
         context.insert(set)
         set.entry = entry
         try context.save()
         return set
+    }
+
+    /// Now, unless the set goes into a workout from an earlier day: then
+    /// right after that workout's latest activity, so it stays on its date.
+    private func logDate(in workout: Workout) -> Date {
+        let date = now()
+        if workout.isLive || calendar.isDate(workout.startedAt, inSameDayAs: date) { return date }
+        return max(workout.startedAt, workout.lastSetAt ?? workout.startedAt)
     }
 
     func update(_ set: LoggedSet, with input: SetInput) throws {

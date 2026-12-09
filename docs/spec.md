@@ -120,10 +120,20 @@ Four tabs: Today, Calendar, Templates, Settings.
 
 ### Calendar
 
-- Monthly calendar.
+- Monthly calendar, starting on the locale's first weekday.
 - Each day cell shows a ring split into equal colored arcs, one per workout, using each workout's template color or gray.
+  Arcs go clockwise from the top in the order the workouts started.
+- Chevrons or a horizontal swipe move between months.
+  A "Today" button returns to the current month.
+  Months after the current one are not shown, and future days can't be tapped.
+- Below the grid, a summary shows the month's workout count and how many of each template.
 - Tapping today switches to the Today tab.
 - Tapping any other day opens that day's workout screen, fully editable.
+- Workouts can be added to an earlier day from there, to fill in a forgotten session:
+  - The workout starts at the current time of day on that date and is already ended.
+  - It never ends or replaces today's live workout.
+  - Its sets are stamped on that date.
+  - The 4-workout limit applies to that day.
 
 ### Today
 

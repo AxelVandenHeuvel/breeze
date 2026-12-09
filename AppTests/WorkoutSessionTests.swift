@@ -193,4 +193,29 @@ struct WorkoutSessionTests {
         #expect(session.alert == .dayFull)
         #expect(session.workout == nil)
     }
+
+    @Test func draftForAnEarlierDayAddsAnEndedWorkoutThere() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        let store = WorkoutStore(context: container.mainContext, now: { start }, calendar: calendar)
+        let twoDaysAgo = start - 2 * 86_400
+
+        // Bench three days ago, and again today after the day being filled in.
+        let older = try store.startWorkout(exerciseIDs: [], on: start - 3 * 86_400)
+        try store.logSet(SetInput(weight: Weight(100, .pounds), reps: 5), exerciseID: "bench-press", in: older)
+        let today = try store.startWorkout(exerciseIDs: [])
+        try store.logSet(SetInput(weight: Weight(200, .pounds), reps: 5), exerciseID: "bench-press", in: today)
+
+        let session = WorkoutSession(workout: nil, draftExerciseIDs: ["bench-press"], draftDay: twoDaysAgo)
+        session.configure(store: store, library: ExerciseLibrary(), unit: .pounds, barWeight: Weight(45, .pounds))
+
+        // Last session is the one before that day, not today's.
+        #expect(pounds(session) == 100)
+
+        session.logSet()
+        let workout = try #require(session.workout)
+        #expect(calendar.isDate(workout.startedAt, inSameDayAs: twoDaysAgo))
+        #expect(!workout.isLive)
+        #expect(today.isLive)
+    }
 }

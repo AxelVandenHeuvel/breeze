@@ -13,6 +13,8 @@ import SwiftData
 final class WorkoutSession {
     private(set) var workout: Workout?
     private(set) var draftExerciseIDs: [String]
+    /// The earlier day a draft's workout goes on, or nil for today.
+    let draftDay: Date?
     private(set) var selectedExerciseID: String?
 
     private(set) var pad = PadValues(weight: .zero, reps: PadValues.defaultReps)
@@ -51,9 +53,10 @@ final class WorkoutSession {
     private(set) var unit = WeightUnit.pounds
     @ObservationIgnored private var barWeight = BarWeight.standard(for: .pounds)
 
-    init(workout: Workout?, draftExerciseIDs: [String] = []) {
+    init(workout: Workout?, draftExerciseIDs: [String] = [], draftDay: Date? = nil) {
         self.workout = workout
         self.draftExerciseIDs = draftExerciseIDs
+        self.draftDay = draftDay
     }
 
     // MARK: Derived state
@@ -69,11 +72,6 @@ final class WorkoutSession {
     /// The selected exercise's sets in this workout.
     var currentSets: [LoggedSet] {
         selectedEntry?.orderedSets ?? []
-    }
-
-    /// Drafts count as live: logging into one starts the live workout.
-    var isLive: Bool {
-        workout?.isLive ?? true
     }
 
     var weightStep: Double {
@@ -166,8 +164,7 @@ final class WorkoutSession {
 
     /// Suggestions for "Add movement", from recent workouts.
     func suggestions() -> [String] {
-        let history = (try? store?.recentHistory()) ?? []
-        return ExerciseSuggestions.suggest(current: selectedExerciseID, history: history, excluding: Set(exerciseIDs))
+        store?.exerciseSuggestions(current: selectedExerciseID, excluding: Set(exerciseIDs)) ?? []
     }
 
     // MARK: Pad
@@ -210,7 +207,7 @@ final class WorkoutSession {
         perform {
             let startsWorkout = workout == nil
             if startsWorkout {
-                workout = try store.startWorkout(exerciseIDs: draftExerciseIDs)
+                workout = try store.startWorkout(exerciseIDs: draftExerciseIDs, on: draftDay)
                 draftExerciseIDs = []
             }
             guard let workout else { return }
@@ -338,7 +335,8 @@ final class WorkoutSession {
             lastSession = []
             return
         }
-        lastSession = (try? store.lastSession(of: exerciseID, before: workout?.startedAt ?? store.now(), excluding: workout)) ?? []
+        lastSession =
+            (try? store.lastSession(of: exerciseID, before: workout?.startedAt ?? store.startDate(on: draftDay), excluding: workout)) ?? []
         guard editingSet == nil, !padTouched else { return }
         let defaults = SetPrefill.emptyDefaults(equipment: library.equipment(for: exerciseID), barWeight: barWeight)
         pad = SetPrefill.values(lastSession: lastSession.map(\.snapshot), today: currentSets.map(\.snapshot), emptyDefaults: defaults)
@@ -347,10 +345,8 @@ final class WorkoutSession {
     private func perform(_ action: () throws -> Void) {
         do {
             try action()
-        } catch WorkoutStoreError.dayFull {
-            alert = .dayFull
         } catch {
-            alert = .saveFailed
+            alert = SessionAlert(error)
         }
     }
 }
@@ -358,8 +354,20 @@ final class WorkoutSession {
 enum SessionAlert: Identifiable {
     /// The day already has the maximum number of workouts.
     case dayFull
+    /// The workout would go on a day after today.
+    case futureDay
     /// The store refused a change.
     case saveFailed
 
     var id: Self { self }
+
+    /// The alert for an error thrown by `WorkoutStore`.
+    init(_ error: any Error) {
+        self =
+            switch error as? WorkoutStoreError {
+            case .dayFull: .dayFull
+            case .futureDay: .futureDay
+            case nil: .saveFailed
+            }
+    }
 }

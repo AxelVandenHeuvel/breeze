@@ -138,6 +138,58 @@ struct WorkoutStoreTests {
         #expect(set.rpe == RPE(9))
         #expect(set.note == "Paused")
     }
+
+    // MARK: Earlier days
+
+    let day: TimeInterval = 86_400
+
+    @Test func addingToAnEarlierDayKeepsTheLiveWorkoutAndLandsOnThatDate() throws {
+        let live = try store(at: start).startWorkout(exerciseIDs: ["bench-press"])
+        let earlier = try store(at: start + 60).startWorkout(exerciseIDs: ["deadlift"], on: start - 2 * day)
+
+        // Same time of day, two days back, and already ended.
+        #expect(earlier.startedAt == start + 60 - 2 * day)
+        #expect(earlier.endedAt == earlier.startedAt)
+        #expect(live.isLive)
+        #expect(try store(at: start + 60).liveWorkouts() == [live])
+        #expect(try store(at: start).workouts(onDayOf: start - 2 * day) == [earlier])
+    }
+
+    @Test func anEarlierDayHoldsAtMostFourWorkouts() throws {
+        for minute in 0..<4 {
+            try store(at: start + Double(minute * 60)).startWorkout(exerciseIDs: [], on: start - day)
+        }
+        #expect(throws: WorkoutStoreError.dayFull) {
+            try store(at: start + 600).startWorkout(exerciseIDs: [], on: start - day)
+        }
+        // Today is a different day.
+        try store(at: start + 600).startWorkout(exerciseIDs: [])
+    }
+
+    @Test func workoutsCannotGoOnALaterDay() throws {
+        #expect(throws: WorkoutStoreError.futureDay) {
+            try store(at: start).startWorkout(exerciseIDs: [], on: start + day)
+        }
+        #expect(try container.mainContext.fetchCount(FetchDescriptor<Workout>()) == 0)
+    }
+
+    @Test func setsLoggedIntoAnEarlierDayStayOnIt() throws {
+        let earlier = try store(at: start).startWorkout(exerciseIDs: [], on: start - 3 * day)
+        let first = try store(at: start).logSet(input(135, 5), exerciseID: "deadlift", in: earlier)
+        let second = try store(at: start + 60).logSet(input(185, 5), exerciseID: "deadlift", in: earlier)
+
+        #expect(first.loggedAt == earlier.startedAt)
+        #expect(second.loggedAt == earlier.startedAt)
+        #expect(calendar.isDate(try #require(earlier.lastSetAt), inSameDayAs: start - 3 * day))
+        #expect(earlier.orderedEntries[0].orderedSets.map(\.reps) == [5, 5])
+    }
+
+    @Test func aLiveWorkoutFromBeforeMidnightLogsAtTheCurrentTime() throws {
+        let live = try store(at: start).startWorkout(exerciseIDs: [])
+        let set = try store(at: start + day).logSet(input(135, 5), exerciseID: "deadlift", in: live)
+
+        #expect(set.loggedAt == start + day)
+    }
 }
 
 struct ExerciseLibraryTests {
@@ -165,4 +217,5 @@ struct ExerciseLibraryTests {
         #expect(library.index.resolve("BP")?.id == "bench-press")
         #expect(library.name(for: "custom:missing") == "Unknown exercise")
     }
+
 }

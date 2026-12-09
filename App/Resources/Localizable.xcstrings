@@ -1,5 +1,360 @@
 {
   "sourceLanguage" : "en",
-  "strings" : {},
+  "strings" : {
+    "“%@” already exists. Pick it instead, or use a different name." : {
+
+    },
+    "%@ in reserve" : {
+
+    },
+    "%@%@, %lld reps" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@%2$@, %3$lld reps"
+          }
+        }
+      }
+    },
+    "^[%lld exercise](inflect: true) · ^[%lld set](inflect: true)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "^[%1$lld exercise](inflect: true) · ^[%2$lld set](inflect: true)"
+          }
+        }
+      }
+    },
+    "^[%lld exercise](inflect: true) · last %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "^[%1$lld exercise](inflect: true) · last %2$@"
+          }
+        }
+      }
+    },
+    "^[%lld exercise](inflect: true) · not done yet" : {
+
+    },
+    "^[%lld set](inflect: true)" : {
+
+    },
+    "A day holds up to %lld workouts. Add this to one of today's instead." : {
+
+    },
+    "Add a movement to start logging." : {
+
+    },
+    "Add movement" : {
+
+    },
+    "Add Movement" : {
+
+    },
+    "All exercises" : {
+
+    },
+    "All of its exercises and sets will be deleted." : {
+
+    },
+    "Apple Intelligence is still getting ready. Try again in a little while." : {
+
+    },
+    "Barbell" : {
+
+    },
+    "Bodyweight" : {
+
+    },
+    "BW" : {
+
+    },
+    "BW+%@" : {
+
+    },
+    "Cable" : {
+
+    },
+    "Calendar" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Cancel editing" : {
+
+    },
+    "Changes the set type" : {
+
+    },
+    "Clear RPE" : {
+
+    },
+    "Couldn't save" : {
+
+    },
+    "Couldn't start the workout" : {
+
+    },
+    "Create" : {
+
+    },
+    "Create “%@”" : {
+
+    },
+    "Create custom exercise" : {
+
+    },
+    "Create one in the Templates tab to start your split in one tap." : {
+
+    },
+    "Delete" : {
+
+    },
+    "Delete this workout?" : {
+
+    },
+    "Delete Workout" : {
+
+    },
+    "Discard" : {
+
+    },
+    "Drop" : {
+
+    },
+    "Drop set" : {
+
+    },
+    "Dumbbell" : {
+
+    },
+    "Earlier" : {
+
+    },
+    "Earlier today" : {
+
+    },
+    "Editing" : {
+
+    },
+    "Edits this set" : {
+
+    },
+    "End" : {
+
+    },
+    "Equipment" : {
+
+    },
+    "Failure" : {
+
+    },
+    "Fewer reps" : {
+
+    },
+    "First time? Dial it in below." : {
+
+    },
+    "In this workout" : {
+
+    },
+    "Its ^[%lld logged set](inflect: true) will be deleted." : {
+
+    },
+    "Last: %@" : {
+
+    },
+    "Log set" : {
+
+    },
+    "Logged %@" : {
+
+    },
+    "Machine" : {
+
+    },
+    "More" : {
+
+    },
+    "More reps" : {
+
+    },
+    "Move Left" : {
+
+    },
+    "Move Right" : {
+
+    },
+    "Name" : {
+
+    },
+    "Needs Apple Intelligence" : {
+
+    },
+    "New exercise" : {
+
+    },
+    "New workout" : {
+
+    },
+    "No exercises" : {
+
+    },
+    "No sets yet" : {
+
+    },
+    "No templates" : {
+
+    },
+    "No templates yet" : {
+
+    },
+    "None" : {
+
+    },
+    "Note" : {
+
+    },
+    "OK" : {
+
+    },
+    "Other" : {
+
+    },
+    "Paused reps, belt, tempo…" : {
+
+    },
+    "Please try again." : {
+
+    },
+    "Ready when you are" : {
+
+    },
+    "Remove" : {
+
+    },
+    "Remove %@?" : {
+
+    },
+    "rep" : {
+
+    },
+    "reps" : {
+
+    },
+    "Results" : {
+
+    },
+    "RPE" : {
+
+    },
+    "RPE %@" : {
+
+    },
+    "Save" : {
+
+    },
+    "Save set" : {
+
+    },
+    "Search exercises" : {
+
+    },
+    "Settings" : {
+
+    },
+    "Something went wrong saving that change. Please try again." : {
+
+    },
+    "Speak or type sets" : {
+
+    },
+    "Speaking and typing sets arrives in a later build." : {
+
+    },
+    "Speaking and typing sets uses Apple Intelligence on iOS 26 or later." : {
+
+    },
+    "Start from a template or add your first movement." : {
+
+    },
+    "Start template" : {
+
+    },
+    "Started %@" : {
+
+    },
+    "Starts when you log a set" : {
+
+    },
+    "Suggested" : {
+
+    },
+    "Swipe up or down to change the weight. Use actions to change reps." : {
+
+    },
+    "Templates" : {
+
+    },
+    "Templates for your split appear here." : {
+
+    },
+    "That's %lld workouts today, the daily limit. Add to one above." : {
+
+    },
+    "That's four workouts today" : {
+
+    },
+    "The note carries forward to the next set." : {
+
+    },
+    "This device doesn't support it, but everything else in Breeze works." : {
+
+    },
+    "To failure" : {
+
+    },
+    "Today" : {
+
+    },
+    "Turn it on in Settings > Apple Intelligence & Siri." : {
+
+    },
+    "Undo" : {
+
+    },
+    "Units, hand and your exercise library appear here." : {
+
+    },
+    "Unknown exercise" : {
+
+    },
+    "Voice logging is on the way" : {
+
+    },
+    "Warm-up" : {
+
+    },
+    "Weight and reps" : {
+
+    },
+    "Working" : {
+
+    },
+    "Workout" : {
+
+    },
+    "Yesterday" : {
+
+    },
+    "Your training month appears here." : {
+
+    }
+  },
   "version" : "1.0"
 }
