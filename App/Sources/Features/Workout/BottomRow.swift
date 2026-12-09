@@ -68,6 +68,10 @@ struct MicButton: View {
         SystemLanguageModel.default.availability
     }
 
+    private var isShowingMessage: Binding<Bool> {
+        Binding(get: { message != nil }, set: { if !$0 { message = nil } })
+    }
+
     var body: some View {
         let isAvailable = availability == .available
         Button {
@@ -83,8 +87,10 @@ struct MicButton: View {
         .buttonBorderShape(.capsule)
         .accessibilityLabel("Speak or type sets")
         .accessibilityIdentifier("micButton")
-        .alert(item: $message) { message in
-            Alert(title: Text(message.title), message: Text(message.body))
+        .alert(message?.title ?? "", isPresented: isShowingMessage, presenting: message) { _ in
+            Button("OK", role: .cancel) {}
+        } message: { message in
+            Text(message.body)
         }
     }
 }

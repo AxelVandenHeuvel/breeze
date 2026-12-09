@@ -59,4 +59,20 @@ final class LoggingTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Earlier today"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["addMovementButton"].exists)
     }
+
+    /// Natural language arrives in a later build, so the mic explains itself:
+    /// either that voice logging is coming, or that it needs Apple Intelligence.
+    @MainActor
+    func testMicExplainsWhyVoiceLoggingIsUnavailable() throws {
+        let app = launchAndAdd(search: "squat", pick: "back-squat")
+
+        app.buttons["micButton"].tap()
+        let alert = app.alerts.firstMatch
+        XCTAssertTrue(alert.waitForExistence(timeout: 5))
+        let titles = ["Voice logging is on the way", "Needs Apple Intelligence"]
+        XCTAssertTrue(titles.contains(alert.label), "unexpected alert: \(alert.label)")
+        alert.buttons.firstMatch.tap()
+        XCTAssertTrue(alert.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["logSetButton"].isHittable)
+    }
 }

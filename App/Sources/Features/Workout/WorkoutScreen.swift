@@ -60,15 +60,10 @@ struct WorkoutScreen: View {
         } message: {
             Text("All of its exercises and sets will be deleted.")
         }
-        .alert(item: $session.alert) { alert in
-            switch alert {
-            case .dayFull:
-                Alert(
-                    title: Text("That's four workouts today"),
-                    message: Text("A day holds up to \(WorkoutRules.maxWorkoutsPerDay) workouts. Add this to one of today's instead."))
-            case .saveFailed:
-                Alert(title: Text("Couldn't save"), message: Text("Something went wrong saving that change. Please try again."))
-            }
+        .alert(session.alert?.title ?? "", isPresented: isShowingAlert, presenting: session.alert) { _ in
+            Button("OK", role: .cancel) {}
+        } message: { alert in
+            Text(alert.message)
         }
         .onAppear(perform: configure)
         .onChange(of: library) { configure() }
@@ -153,6 +148,10 @@ struct WorkoutScreen: View {
         Binding(get: { exercisePendingRemoval != nil }, set: { if !$0 { exercisePendingRemoval = nil } })
     }
 
+    private var isShowingAlert: Binding<Bool> {
+        Binding(get: { session.alert != nil }, set: { if !$0 { session.alert = nil } })
+    }
+
     /// Exercises with sets need a confirmation; empty ones go right away.
     private func requestRemoval(_ id: String) {
         if session.setCount(for: id) > 0 {
@@ -164,5 +163,24 @@ struct WorkoutScreen: View {
 
     private func configure() {
         session.configure(store: WorkoutStore(context: context), library: library, unit: unit, barWeight: barWeight)
+    }
+}
+
+extension SessionAlert {
+    fileprivate var title: String {
+        switch self {
+        case .dayFull: String(localized: "That's four workouts today")
+        case .saveFailed: String(localized: "Couldn't save")
+        }
+    }
+
+    fileprivate var message: String {
+        switch self {
+        case .dayFull:
+            String(
+                localized:
+                    "A day holds up to \(WorkoutRules.maxWorkoutsPerDay) workouts. Add this to one of today's instead.")
+        case .saveFailed: String(localized: "Something went wrong saving that change. Please try again.")
+        }
     }
 }
