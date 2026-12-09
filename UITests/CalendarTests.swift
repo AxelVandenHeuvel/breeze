@@ -83,4 +83,42 @@ final class CalendarTests: XCTestCase {
         app.navigationBars.buttons.firstMatch.tap()
         XCTAssertTrue(dayCell(app, daysAgo: 3).label.hasSuffix("1 workout: Workout"))
     }
+
+    @MainActor
+    func testDaysAndMonthsAfterTodayAreOutOfReach() throws {
+        let app = launchCalendar()
+        let month = app.staticTexts["calendarMonth"]
+        let current = month.label
+        // The tab bar has its own Today button; the header's sits above it.
+        let headerToday = {
+            app.buttons.matching(NSPredicate(format: "label == 'Today'")).allElementsBoundByIndex
+                .filter { $0.frame.maxY < app.tabBars.firstMatch.frame.minY }
+        }
+
+        // No workouts can exist after today, so neither the next month nor tomorrow opens.
+        let calendar = Calendar.current
+        let tomorrow = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: .now))!
+        if calendar.isDate(tomorrow, equalTo: .now, toGranularity: .month) {
+            let id = "day-\(tomorrow.formatted(Date.ISO8601FormatStyle(timeZone: .current).year().month().day()))"
+            XCTAssertFalse(app.buttons[id].isEnabled)
+        }
+        XCTAssertFalse(app.buttons["Next Month"].isEnabled)
+        app.swipeLeft()
+        XCTAssertEqual(month.label, current)
+        XCTAssertEqual(headerToday().count, 0)
+
+        // Going back a month, by chevron or swipe, offers the header's Today button home.
+        app.buttons["Previous Month"].tap()
+        XCTAssertNotEqual(month.label, current)
+        let previous = month.label
+        XCTAssertEqual(headerToday().count, 1)
+        XCTAssertTrue(app.buttons["Next Month"].isEnabled)
+        app.swipeLeft()
+        XCTAssertEqual(month.label, current)
+        app.swipeRight()
+        XCTAssertEqual(month.label, previous)
+        headerToday()[0].tap()
+        XCTAssertEqual(month.label, current)
+        XCTAssertEqual(headerToday().count, 0)
+    }
 }
