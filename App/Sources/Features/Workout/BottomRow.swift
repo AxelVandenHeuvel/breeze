@@ -132,11 +132,12 @@ struct UndoBanner: View {
     var body: some View {
         if let set = session.undoableSet, let exerciseID = set.entry?.exerciseID {
             let equipment = session.library.equipment(for: exerciseID)
+            let step = session.library.weightStep(for: exerciseID, in: session.unit)
             HStack(spacing: 12) {
                 Image(systemName: "checkmark.circle.fill")
                     .foregroundStyle(.green)
                 Text(
-                    "Logged \(SetFormat.summaryWithUnit(set.snapshot, unit: session.unit, step: session.weightStep, equipment: equipment))"
+                    "Logged \(SetFormat.summaryWithUnit(set.snapshot, unit: session.unit, step: step, equipment: equipment))"
                 )
                 .font(.subheadline.weight(.medium))
                 .monospacedDigit()

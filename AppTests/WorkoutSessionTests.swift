@@ -120,6 +120,35 @@ struct WorkoutSessionTests {
         #expect(session.setType == .warmUp)
     }
 
+    @Test func removingTheSelectedExerciseCarriesTheNeighborsTypeAndNote() {
+        let session = session(draft: ["back-squat", "leg-press"])
+        session.setType = .warmUp
+        session.note = "Belt"
+        session.rpe = RPE(8)
+        session.logSet()
+
+        session.removeExercise("back-squat")
+
+        #expect(session.selectedExerciseID == "leg-press")
+        #expect(session.setType == .working)
+        #expect(session.note == nil)
+        #expect(session.rpe == nil)
+    }
+
+    @Test func reopeningAWorkoutCarriesTheFirstExercisesTypeAndNote() throws {
+        let workout = try store(at: start).startWorkout(exerciseIDs: ["back-squat", "leg-press"])
+        try store(at: start).logSet(
+            SetInput(weight: Weight(135, .pounds), reps: 5, setType: .warmUp, rpe: RPE(7), note: "Belt"),
+            exerciseID: "back-squat", in: workout)
+
+        let session = session(workout)
+
+        #expect(session.selectedExerciseID == "back-squat")
+        #expect(session.setType == .warmUp)
+        #expect(session.note == "Belt")
+        #expect(session.rpe == nil)
+    }
+
     @Test func removingTheSelectedExerciseSelectsItsNeighbor() {
         let session = session(draft: ["a", "b", "c"])
         session.select("b")

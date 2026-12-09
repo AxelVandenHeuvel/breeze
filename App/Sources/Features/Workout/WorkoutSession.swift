@@ -98,7 +98,7 @@ final class WorkoutSession {
         self.unit = unit
         self.barWeight = barWeight
         if selectedExerciseID == nil || !exerciseIDs.contains(selectedExerciseID ?? "") {
-            selectedExerciseID = exerciseIDs.first
+            changeSelection(to: exerciseIDs.first)
         }
         // A new custom exercise can reach the library after it is selected, so
         // pre-fill again, but never over values the user is dialing in.
@@ -113,7 +113,7 @@ final class WorkoutSession {
         draftExerciseIDs = []
         cancelEdit()
         undoableSet = nil
-        if !exerciseIDs.contains(selectedExerciseID ?? "") { selectedExerciseID = exerciseIDs.first }
+        if !exerciseIDs.contains(selectedExerciseID ?? "") { changeSelection(to: exerciseIDs.first) }
         refresh()
     }
 
@@ -121,13 +121,7 @@ final class WorkoutSession {
 
     func select(_ exerciseID: String) {
         guard exerciseID != selectedExerciseID else { return }
-        cancelEdit()
-        selectedExerciseID = exerciseID
-        // Set type and note carry forward within an exercise.
-        let previous = currentSets.last
-        setType = previous?.setType ?? .working
-        note = previous?.note
-        rpe = nil
+        changeSelection(to: exerciseID)
         refresh()
     }
 
@@ -150,11 +144,10 @@ final class WorkoutSession {
         let ids = exerciseIDs
         if selectedExerciseID == exerciseID, let index = ids.firstIndex(of: exerciseID) {
             let remaining = ids.filter { $0 != exerciseID }
-            selectedExerciseID = remaining.isEmpty ? nil : remaining[min(index, remaining.count - 1)]
+            changeSelection(to: remaining.isEmpty ? nil : remaining[min(index, remaining.count - 1)])
         }
         if let workout, let store, let entry = workout.orderedEntries.first(where: { $0.exerciseID == exerciseID }) {
             if undoableSet?.entry == entry { undoableSet = nil }
-            if editingSet?.entry == entry { cancelEdit() }
             perform { try store.remove(entry) }
         } else {
             draftExerciseIDs.removeAll { $0 == exerciseID }
@@ -326,6 +319,18 @@ final class WorkoutSession {
     }
 
     // MARK: Private
+
+    /// Selects an exercise. Set type and note carry forward from that
+    /// exercise's last set in this workout; RPE starts empty. Editing a set
+    /// ends, because the set being edited belongs to the selected exercise.
+    private func changeSelection(to exerciseID: String?) {
+        cancelEdit()
+        selectedExerciseID = exerciseID
+        let previous = currentSets.last
+        setType = previous?.setType ?? .working
+        note = previous?.note
+        rpe = nil
+    }
 
     /// Reloads last session and pre-fills the pad for the next set.
     private func refresh() {

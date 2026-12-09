@@ -11,7 +11,6 @@ struct TodayView: View {
 
     var body: some View {
         TodayContent(dayStart: dayStart)
-            .id(dayStart)
             .task(id: scenePhase) {
                 // Catch midnight and auto-end while the app stays open.
                 guard scenePhase == .active else { return }
@@ -28,7 +27,8 @@ struct TodayView: View {
     }
 }
 
-/// Today's content for a fixed day, so its query can filter by date.
+/// Today's content. A new day rebuilds the query but keeps the view's state,
+/// so a workout in progress at midnight carries on undisturbed.
 private struct TodayContent: View {
     let dayStart: Date
 
