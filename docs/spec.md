@@ -151,20 +151,26 @@ Behavior:
 - Adding a movement shows thumb-reachable suggestions first: next in template, recent, often done after the current exercise.
   Voice and search are fallbacks.
 - After logging a set, an Undo banner shows for about 5 seconds.
+  Undoing the set that started a workout removes the workout, and the screen goes back to its unsaved exercise list.
+- Before the first set, the exercise list is a draft that is not saved, so an abandoned draft never leaves an empty workout on the calendar.
+- Editing a logged set keeps what was dialed in for the next set and restores it afterwards.
+- Long-press an exercise in the strip to drag it, move it left or right, or remove it.
+  Removing an exercise with logged sets asks for confirmation first.
 
 ### The pad
 
 - Drag vertically to change weight, horizontally to change reps.
 - The axis locks after the first movement.
 - Each step is a fixed drag distance, accelerated on fast flicks.
-- Haptic ticks on every step, with a stronger tick on milestones.
+- Haptic ticks on every step, with a stronger tick on milestones: every ten weight steps (every 50 lb with a 5 lb step) and every 5 reps.
 - Weight never goes below 0.
   Reps stay between 1 and 100.
 - Pre-fill order:
   1. The matching set number from the last session of this exercise.
   2. Today's most recent set, once past last session's set count.
-  3. Empty defaults for a never-logged exercise.
-- Set type and note carry forward from the previous set.
+  3. Empty defaults for a never-logged exercise: the bar weight for barbell exercises, otherwise 0, and 8 reps.
+- A pre-filled weight keeps its full stored precision until the user moves it, then snaps to the step grid.
+- Set type and note carry forward from the previous set of the same exercise.
 - RPE starts empty on every set.
 - Exact distances and acceleration are tuned on a physical device.
 
@@ -172,7 +178,8 @@ Behavior:
 
 - Set type: tap to cycle working, warm-up, drop set, to failure.
 - RPE: tap, then drag horizontally to choose.
-- Note: hold to dictate.
+- Note: tap to type.
+  Hold to dictate arrives with natural language in build step 7.
   Dictation uses on-device speech and works without Apple Intelligence.
 
 ## Live Activity

@@ -7,6 +7,7 @@ See [docs/spec.md](docs/spec.md) for the full v1 spec.
 
 - `App/` - the iOS app target: SwiftData models, SwiftUI features, resources.
 - `Packages/BreezeKit/` - pure domain logic (units, exercise catalog, workout rules), testable without a simulator.
+- `AppTests/` - app unit tests (Swift Testing) for persistence and screen logic, run against an in-memory store.
 - `UITests/` - XCUITest flows.
 - `project.yml` - XcodeGen project definition.
   The `.xcodeproj`, `Info.plist` and entitlements are generated and not committed.
@@ -39,7 +40,7 @@ scripts/test-kit.sh
 ```
 
 ```bash
-swift-format lint --strict --recursive App UITests Packages/BreezeKit/Sources Packages/BreezeKit/Tests
+swift-format lint --strict --recursive App AppTests UITests Packages/BreezeKit/Sources Packages/BreezeKit/Tests
 ```
 
 ```bash

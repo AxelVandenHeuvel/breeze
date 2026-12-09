@@ -92,6 +92,29 @@ public struct ExerciseIndex: Sendable {
         }
         return nil
     }
+
+    /// Exercises whose name or an alias contains every word of `query`,
+    /// best matches first: name prefix, then a name word prefix, then
+    /// anywhere in the name, then aliases only. Ties sort by name.
+    /// An empty query returns every exercise by name.
+    public func search(_ query: String) -> [CatalogExercise] {
+        let words = NameNormalizer.normalize(query).split(separator: " ").map(String.init)
+        let ranked: [(rank: Int, exercise: CatalogExercise)] = exercises.compactMap { exercise in
+            guard !words.isEmpty else { return (0, exercise) }
+            let name = NameNormalizer.normalize(exercise.name)
+            let aliases = exercise.aliases.map(NameNormalizer.normalize)
+            let joinedQuery = words.joined(separator: " ")
+            if name.hasPrefix(joinedQuery) { return (0, exercise) }
+            if words.allSatisfy({ word in name.split(separator: " ").contains { $0.hasPrefix(word) } }) { return (1, exercise) }
+            if words.allSatisfy(name.contains) { return (2, exercise) }
+            if aliases.contains(where: { alias in words.allSatisfy(alias.contains) }) { return (3, exercise) }
+            return nil
+        }
+        return ranked.sorted {
+            $0.rank != $1.rank ? $0.rank < $1.rank : $0.exercise.name.localizedStandardCompare($1.exercise.name) == .orderedAscending
+        }
+        .map(\.exercise)
+    }
 }
 
 /// Normalizes exercise names for matching.

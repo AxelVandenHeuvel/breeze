@@ -1,5 +1,6 @@
 included:
   - App
+  - AppTests
   - UITests
   - Packages/BreezeKit/Sources
   - Packages/BreezeKit/Tests

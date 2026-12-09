@@ -22,7 +22,7 @@ jobs:
 
       - name: Lint
         run: |
-          swift-format lint --strict --recursive App UITests Packages/BreezeKit/Sources Packages/BreezeKit/Tests
+          swift-format lint --strict --recursive App AppTests UITests Packages/BreezeKit/Sources Packages/BreezeKit/Tests
           swiftlint lint --strict
 
       - name: Generate project

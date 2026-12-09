@@ -27,5 +27,6 @@ struct RootView: View {
 
 #Preview {
     RootView()
+        .providingExerciseLibrary()
         .modelContainer(Persistence.makeContainer(inMemory: true))
 }
