@@ -102,7 +102,7 @@ final class WorkoutSession {
         }
         // A new custom exercise can reach the library after it is selected, so
         // pre-fill again, but never over values the user is dialing in.
-        if !padTouched { refresh() }
+        refresh()
     }
 
     /// Follows a workout that changed outside this session, such as one
@@ -218,6 +218,7 @@ final class WorkoutSession {
             undoStartedWorkout = startsWorkout
             undoGeneration += 1
             rpe = nil
+            padTouched = false
             refresh()
         }
     }
@@ -286,11 +287,8 @@ final class WorkoutSession {
             rpe = stashed.rpe
             note = stashed.note
             padTouched = stashed.padTouched
-            // Editing can change last session's numbers for this exercise.
-            if !padTouched { refresh() }
-        } else {
-            refresh()
         }
+        refresh()
     }
 
     // MARK: Workout
@@ -326,21 +324,22 @@ final class WorkoutSession {
     private func changeSelection(to exerciseID: String?) {
         cancelEdit()
         selectedExerciseID = exerciseID
+        padTouched = false
         let previous = currentSets.last
         setType = previous?.setType ?? .working
         note = previous?.note
         rpe = nil
     }
 
-    /// Reloads last session and pre-fills the pad for the next set.
+    /// Reloads last session and pre-fills the pad for the next set, unless
+    /// the user has already dialed it in.
     private func refresh() {
         guard let store, let exerciseID = selectedExerciseID else {
             lastSession = []
             return
         }
         lastSession = (try? store.lastSession(of: exerciseID, before: workout?.startedAt ?? store.now(), excluding: workout)) ?? []
-        guard editingSet == nil else { return }
-        padTouched = false
+        guard editingSet == nil, !padTouched else { return }
         let defaults = SetPrefill.emptyDefaults(equipment: library.equipment(for: exerciseID), barWeight: barWeight)
         pad = SetPrefill.values(lastSession: lastSession.map(\.snapshot), today: currentSets.map(\.snapshot), emptyDefaults: defaults)
     }

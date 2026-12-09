@@ -149,6 +149,25 @@ struct WorkoutSessionTests {
         #expect(session.rpe == nil)
     }
 
+    @Test func deletingASetOrRemovingAnotherExerciseKeepsTheDialedPad() throws {
+        let session = session(draft: ["back-squat", "leg-press"])
+        session.logSet()
+        session.logSet()
+        let mistake = try #require(session.currentSets.first)
+        session.adjustWeight(bySteps: 2)
+        session.adjustReps(bySteps: 3)
+
+        session.delete(mistake)
+        #expect(session.currentSets.count == 1)
+        #expect(pounds(session) == 55)
+        #expect(session.pad.reps == 11)
+
+        session.removeExercise("leg-press")
+        #expect(session.exerciseIDs == ["back-squat"])
+        #expect(pounds(session) == 55)
+        #expect(session.pad.reps == 11)
+    }
+
     @Test func removingTheSelectedExerciseSelectsItsNeighbor() {
         let session = session(draft: ["a", "b", "c"])
         session.select("b")
