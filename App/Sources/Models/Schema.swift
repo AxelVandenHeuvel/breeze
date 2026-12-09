@@ -47,6 +47,15 @@ enum BreezeSchemaV1: VersionedSchema {
         var orderedEntries: [ExerciseEntry] {
             (entries ?? []).sorted { $0.order < $1.order }
         }
+
+        var allSets: [LoggedSet] {
+            (entries ?? []).flatMap { $0.sets ?? [] }
+        }
+
+        /// When the most recent set was logged, or nil for a workout with no sets.
+        var lastSetAt: Date? {
+            allSets.map(\.loggedAt).max()
+        }
     }
 
     /// One exercise within a workout, holding its sets.
@@ -103,6 +112,10 @@ enum BreezeSchemaV1: VersionedSchema {
         var rpe: RPE? {
             get { rpeValue.flatMap(RPE.init) }
             set { rpeValue = newValue?.value }
+        }
+
+        var snapshot: SetSnapshot {
+            SetSnapshot(weight: weight, reps: reps, setType: setType)
         }
     }
 
@@ -179,9 +192,10 @@ enum BreezeSchemaV1: VersionedSchema {
             weightStepUnitRaw = step == nil ? nil : unit.rawValue
         }
 
-        func weightStep(in unit: WeightUnit) -> Double {
-            equipment.step(
-                in: unit, override: weightStep, overrideUnit: weightStepUnitRaw.flatMap(WeightUnit.init(rawValue:)))
+        /// The weight step override and the unit it was set in, if any.
+        var weightStepOverride: (step: Double, unit: WeightUnit)? {
+            guard let weightStep, let unit = weightStepUnitRaw.flatMap(WeightUnit.init(rawValue:)) else { return nil }
+            return (weightStep, unit)
         }
     }
 
@@ -207,9 +221,10 @@ enum BreezeSchemaV1: VersionedSchema {
             weightStepUnitRaw = step == nil ? nil : unit.rawValue
         }
 
-        func weightStep(for equipment: Equipment, in unit: WeightUnit) -> Double {
-            equipment.step(
-                in: unit, override: weightStep, overrideUnit: weightStepUnitRaw.flatMap(WeightUnit.init(rawValue:)))
+        /// The weight step override and the unit it was set in, if any.
+        var weightStepOverride: (step: Double, unit: WeightUnit)? {
+            guard let weightStep, let unit = weightStepUnitRaw.flatMap(WeightUnit.init(rawValue:)) else { return nil }
+            return (weightStep, unit)
         }
     }
 }

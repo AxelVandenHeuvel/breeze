@@ -3,19 +3,6 @@ import SwiftUI
 // Placeholder screens for the tab shell. Each is replaced by its real
 // feature in the build order from docs/spec.md.
 
-struct TodayView: View {
-    var body: some View {
-        NavigationStack {
-            ContentUnavailableView(
-                "No workout yet",
-                systemImage: "figure.strengthtraining.traditional",
-                description: Text("Logging arrives in the next build step.")
-            )
-            .navigationTitle("Today")
-        }
-    }
-}
-
 struct CalendarView: View {
     let openToday: () -> Void
 

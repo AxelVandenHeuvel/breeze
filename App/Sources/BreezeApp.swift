@@ -8,6 +8,7 @@ struct BreezeApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                .providingExerciseLibrary()
         }
         .modelContainer(container)
     }

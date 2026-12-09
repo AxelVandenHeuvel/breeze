@@ -1,0 +1,78 @@
+import XCTest
+
+/// The core loop: pick a movement, dial in a set with the pad, log it, undo it.
+final class LoggingTests: XCTestCase {
+    override func setUp() {
+        continueAfterFailure = false
+    }
+
+    /// Launches with an empty in-memory store and opens the named movement.
+    @MainActor
+    private func launchAndAdd(search query: String, pick exerciseID: String) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-testing"]
+        app.launch()
+        app.buttons["addMovementButton"].tap()
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap()
+        search.typeText(query)
+        app.buttons["exercise-\(exerciseID)"].firstMatch.tap()
+        return app
+    }
+
+    @MainActor
+    func testLogSetWithPadThenUndo() throws {
+        let app = launchAndAdd(search: "bench press", pick: "bench-press")
+
+        XCTAssertEqual(app.staticTexts["currentExerciseName"].label, "Bench Press")
+        let pad = app.otherElements["pad"]
+        XCTAssertTrue(pad.waitForExistence(timeout: 5))
+        XCTAssertEqual(pad.value as? String, "45 lb, 8 reps")
+
+        // Drag up for weight. The exact number of steps depends on drag speed,
+        // so check direction rather than an exact value.
+        let center = pad.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
+        center.press(forDuration: 0.1, thenDragTo: pad.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2)))
+        let dialed = try XCTUnwrap(pad.value as? String)
+        XCTAssertNotEqual(dialed, "45 lb, 8 reps")
+        XCTAssertTrue(dialed.hasSuffix("8 reps"), "a vertical drag must not change reps: \(dialed)")
+
+        app.buttons["logSetButton"].tap()
+        XCTAssertTrue(app.buttons["setRow"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["endWorkoutButton"].exists)
+
+        app.buttons["undoButton"].tap()
+        XCTAssertTrue(app.buttons["setRow"].waitForNonExistence(timeout: 5))
+        // Undoing the only set removes the workout but keeps the movement.
+        XCTAssertFalse(app.buttons["endWorkoutButton"].exists)
+        XCTAssertEqual(app.staticTexts["currentExerciseName"].label, "Bench Press")
+    }
+
+    @MainActor
+    func testEndingWorkoutListsItUnderEarlierToday() throws {
+        let app = launchAndAdd(search: "deadlift", pick: "deadlift")
+
+        app.buttons["logSetButton"].tap()
+        app.buttons["endWorkoutButton"].tap()
+
+        XCTAssertTrue(app.staticTexts["Earlier today"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["addMovementButton"].exists)
+    }
+
+    /// Natural language arrives in a later build, so the mic explains itself:
+    /// either that voice logging is coming, or that it needs Apple Intelligence.
+    @MainActor
+    func testMicExplainsWhyVoiceLoggingIsUnavailable() throws {
+        let app = launchAndAdd(search: "squat", pick: "back-squat")
+
+        app.buttons["micButton"].tap()
+        let alert = app.alerts.firstMatch
+        XCTAssertTrue(alert.waitForExistence(timeout: 5))
+        let titles = ["Voice logging is on the way", "Needs Apple Intelligence"]
+        XCTAssertTrue(titles.contains(alert.label), "unexpected alert: \(alert.label)")
+        alert.buttons.firstMatch.tap()
+        XCTAssertTrue(alert.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["logSetButton"].isHittable)
+    }
+}

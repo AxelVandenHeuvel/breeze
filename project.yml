@@ -67,6 +67,18 @@ targets:
         com.apple.developer.icloud-services:
           - CloudKit
 
+  BreezeTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - AppTests
+    dependencies:
+      - target: Breeze
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.axelvandenheuvel.breeze.tests
+        GENERATE_INFOPLIST_FILE: YES
+
   BreezeUITests:
     type: bundle.ui-testing
     platform: iOS
@@ -88,4 +100,5 @@ schemes:
       gatherCoverageData: true
       targets:
         - package: BreezeKit/BreezeKitTests
+        - BreezeTests
         - BreezeUITests
