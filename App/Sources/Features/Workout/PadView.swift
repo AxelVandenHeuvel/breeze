@@ -9,6 +9,8 @@ struct PadView: View {
     @State private var tracker: PadTracker?
     @State private var tick = 0
     @State private var milestoneTick = 0
+    /// Which way reps last moved, so the number slides the way the thumb did.
+    @State private var repsIncreased = true
 
     private var activeAxis: PadTracker.Axis? { tracker?.axis }
 
@@ -52,8 +54,8 @@ struct PadView: View {
         .accessibilityAdjustableAction { direction in
             session.adjustWeight(bySteps: direction == .increment ? 1 : -1)
         }
-        .accessibilityAction(named: "More reps") { session.adjustReps(bySteps: 1) }
-        .accessibilityAction(named: "Fewer reps") { session.adjustReps(bySteps: -1) }
+        .accessibilityAction(named: "More reps") { changeReps(by: 1) }
+        .accessibilityAction(named: "Fewer reps") { changeReps(by: -1) }
     }
 
     private var weightLabel: some View {
@@ -79,10 +81,17 @@ struct PadView: View {
             Image(systemName: "chevron.compact.left")
                 .foregroundStyle(axisColor(.reps))
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(session.pad.reps, format: .number)
-                    .font(.system(size: 40, weight: .semibold, design: .rounded))
-                    .contentTransition(.numericText(value: Double(session.pad.reps)))
-                    .foregroundStyle(activeAxis == .reps ? Color.accentColor : .primary)
+                // Reps change with a horizontal drag, so the number slides
+                // sideways with the thumb: right brings the next number in
+                // from the left, like content following the finger.
+                ZStack {
+                    Text(session.pad.reps, format: .number)
+                        .font(.system(size: 40, weight: .semibold, design: .rounded))
+                        .foregroundStyle(activeAxis == .reps ? Color.accentColor : .primary)
+                        .id(session.pad.reps)
+                        .transition(.push(from: repsIncreased ? .leading : .trailing))
+                }
+                .clipped()
                 Text(session.pad.reps == 1 ? "rep" : "reps")
                     .font(.title3.weight(.medium))
                     .foregroundStyle(.secondary)
@@ -117,6 +126,12 @@ struct PadView: View {
             .onEnded { _ in tracker = nil }
     }
 
+    @discardableResult
+    private func changeReps(by steps: Int) -> Bool {
+        repsIncreased = steps > 0
+        return session.adjustReps(bySteps: steps)
+    }
+
     /// Applies steps one at a time so each gets its own haptic tick and
     /// milestones are never skipped.
     private func apply(steps: Int, on axis: PadTracker.Axis) {
@@ -132,7 +147,7 @@ struct PadView: View {
                         tick += 1
                     }
                 case .reps:
-                    guard session.adjustReps(bySteps: direction) else { return }
+                    guard changeReps(by: direction) else { return }
                     if PadValues.isRepsMilestone(session.pad.reps) {
                         milestoneTick += 1
                     } else {
