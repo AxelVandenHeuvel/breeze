@@ -35,7 +35,10 @@ struct ExerciseList: View {
                         .frame(height: 20)
                 }
             }
-            .onChange(of: ScrollTarget(exerciseID: session.selectedExerciseID, setCount: session.currentSets.count), initial: true) { old, new in
+            .onChange(
+                of: ScrollTarget(exerciseID: session.selectedExerciseID, setCount: session.currentSets.count),
+                initial: true
+            ) { old, new in
                 if old.exerciseID == new.exerciseID, old.setCount != new.setCount {
                     guard let last = session.currentSets.last else { return }
                     withAnimation(.snappy) { proxy.scrollTo(last.persistentModelID, anchor: .bottom) }

@@ -60,6 +60,38 @@ final class LoggingTests: XCTestCase {
         XCTAssertTrue(app.buttons["addMovementButton"].exists)
     }
 
+    /// An ended workout opens to read, not to the pad. Edit brings the pad
+    /// up, and deleting from the read-only view goes back to the day
+    /// without passing through the logging screen.
+    @MainActor
+    func testEarlierWorkoutTodayOpensReadOnlyAndDeletes() throws {
+        let app = launchAndAdd(search: "deadlift", pick: "deadlift")
+        app.buttons["logSetButton"].tap()
+        app.buttons["endWorkoutButton"].tap()
+        XCTAssertTrue(app.staticTexts["Earlier today"].waitForExistence(timeout: 5))
+
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Workout'")).firstMatch.tap()
+        let edit = app.buttons["editWorkoutButton"]
+        XCTAssertTrue(edit.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Deadlift"].exists)
+        XCTAssertFalse(app.otherElements["pad"].exists)
+
+        edit.tap()
+        XCTAssertTrue(app.otherElements["pad"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["endWorkoutButton"].exists)
+        app.buttons["doneEditingButton"].tap()
+        XCTAssertTrue(edit.waitForExistence(timeout: 5))
+
+        app.buttons["More"].tap()
+        app.buttons["Delete Workout"].firstMatch.tap()
+        app.buttons.matching(NSPredicate(format: "label == 'Delete Workout'")).allElementsBoundByIndex.last!.tap()
+        for _ in 0..<5 {
+            XCTAssertFalse(app.otherElements["pad"].exists, "the pad showed while deleting")
+        }
+        XCTAssertTrue(app.buttons["addMovementButton"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["Earlier today"].exists)
+    }
+
     /// Exercises stack top to bottom, each with its sets beside it, so a
     /// workout reads at a glance without switching.
     @MainActor
