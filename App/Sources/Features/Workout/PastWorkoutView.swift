@@ -47,7 +47,7 @@ struct WorkoutOverview: View {
 
     var body: some View {
         List {
-            ForEach(workout.orderedEntries) { entry in
+            ForEach(workout.orderedEntries, id: \.persistentModelID) { entry in
                 Section {
                     let sets = entry.orderedSets
                     if sets.isEmpty {
