@@ -43,10 +43,26 @@ final class CalendarTests: XCTestCase {
         let pull = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Pull'")).firstMatch
         XCTAssertTrue(pull.waitForExistence(timeout: 5))
         pull.tap()
-        XCTAssertTrue(app.staticTexts["currentExerciseName"].waitForExistence(timeout: 5))
-        XCTAssertEqual(app.staticTexts["currentExerciseName"].label, "Deadlift")
-        // An earlier day's workout is never live.
+
+        // It opens read-only: every exercise with its sets, and no pad.
+        let edit = app.buttons["editWorkoutButton"]
+        XCTAssertTrue(edit.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Deadlift"].exists)
+        XCTAssertTrue(app.staticTexts["Barbell Row"].exists)
+        XCTAssertFalse(app.otherElements["pad"].exists)
+
+        // Edit brings up logging; an earlier day's workout is never live.
+        edit.tap()
+        let current = app.buttons["currentExerciseName"]
+        XCTAssertTrue(current.waitForExistence(timeout: 5))
+        XCTAssertEqual(current.label, "Deadlift")
+        XCTAssertTrue(app.otherElements["pad"].exists)
         XCTAssertFalse(app.buttons["endWorkoutButton"].exists)
+
+        // Done goes back to reading.
+        app.buttons["doneEditingButton"].tap()
+        XCTAssertTrue(edit.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.otherElements["pad"].exists)
     }
 
     @MainActor

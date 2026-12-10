@@ -2,11 +2,14 @@ import BreezeKit
 import SwiftData
 import SwiftUI
 
-/// Logging for one workout: exercise strip, sets, last-session hint, chips,
-/// pad and the Log set row, top to bottom. Used for the live workout, for
-/// drafts, and for earlier workouts.
+/// Logging for one workout: the exercise list with sets, last-session hint,
+/// chips, pad and the Log set row, top to bottom. Used for the live workout,
+/// for drafts, and for editing earlier workouts.
 struct WorkoutScreen: View {
     @Bindable var session: WorkoutSession
+    /// Leaves editing for an ended workout's read-only view. Nil for the
+    /// live workout and drafts.
+    var onDone: (() -> Void)?
 
     @Environment(\.modelContext) private var context
     @Environment(\.exerciseLibrary) private var library
@@ -26,8 +29,6 @@ struct WorkoutScreen: View {
     var body: some View {
         GeometryReader { geometry in
             VStack(spacing: 12) {
-                ExerciseStrip(session: session, onAdd: { addingExercise = true }, onRemove: requestRemoval)
-                    .padding(.top, 4)
                 currentExercise
                 ChipRow(session: session, hapticsEnabled: hapticsEnabled)
                     .padding(.horizontal)
@@ -68,19 +69,9 @@ struct WorkoutScreen: View {
     }
 
     @ViewBuilder private var currentExercise: some View {
-        if let id = session.selectedExerciseID {
+        if session.selectedExerciseID != nil {
             VStack(alignment: .leading, spacing: 8) {
-                Text(session.library.name(for: id))
-                    .font(.title2.weight(.bold))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                    .padding(.horizontal)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .contentShape(Rectangle())
-                    .gesture(switchExerciseSwipe)
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityIdentifier("currentExerciseName")
-                SetList(session: session)
+                ExerciseList(session: session, onAdd: { addingExercise = true }, onRemove: requestRemoval)
                     .frame(maxHeight: .infinity)
                     .overlay(alignment: .bottom) {
                         UndoBanner(session: session)
@@ -103,19 +94,16 @@ struct WorkoutScreen: View {
         }
     }
 
-    private var switchExerciseSwipe: some Gesture {
-        DragGesture(minimumDistance: 24)
-            .onEnded { value in
-                guard abs(value.translation.width) > abs(value.translation.height) * 1.5 else { return }
-                withAnimation(.snappy) { session.selectNeighbor(offset: value.translation.width < 0 ? 1 : -1) }
-            }
-    }
-
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
         if session.workout?.isLive == true {
             ToolbarItem(placement: .topBarTrailing) {
                 Button("End") { session.endWorkout() }
                     .accessibilityIdentifier("endWorkoutButton")
+            }
+        } else if let onDone, session.workout != nil {
+            ToolbarItem(placement: .confirmationAction) {
+                Button("Done", action: onDone)
+                    .accessibilityIdentifier("doneEditingButton")
             }
         }
         ToolbarItem(placement: .topBarTrailing) {
@@ -129,21 +117,12 @@ struct WorkoutScreen: View {
         }
     }
 
-    /// The times, plus the day for a workout that didn't start today.
     private var subtitle: String {
         guard let workout = session.workout else {
             guard let day = session.draftDay else { return String(localized: "Starts when you log a set") }
             return String(localized: "\(SetFormat.day(day)) · Saves when you log a set")
         }
-        let start = workout.startedAt.formatted(date: .omitted, time: .shortened)
-        let times: String =
-            switch workout.endedAt {
-            case nil: String(localized: "Started \(start)")
-            case let end? where end.timeIntervalSince(workout.startedAt) < 60: start
-            case let end?: "\(start) – \(end.formatted(date: .omitted, time: .shortened))"
-            }
-        guard !Calendar.current.isDateInToday(workout.startedAt) else { return times }
-        return "\(SetFormat.day(workout.startedAt)) · \(times)"
+        return workout.timeSummary
     }
 
     private var removalTitle: String {

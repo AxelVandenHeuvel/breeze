@@ -32,7 +32,7 @@ struct CalendarDayView: View {
         .navigationTitle(SetFormat.day(day))
         .navigationBarTitleDisplayMode(.inline)
         .navigationDestination(isPresented: isShowingOpened) {
-            if let opened { PastWorkoutView(session: opened) }
+            if let opened { PastWorkoutView(session: opened, startsEditing: true) }
         }
         .sheet(isPresented: $addingExercise) {
             ExercisePicker(suggestions: suggestions, current: []) { id in

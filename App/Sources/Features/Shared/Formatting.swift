@@ -95,4 +95,19 @@ extension Workout {
     var displayName: String {
         template?.name ?? String(localized: "Workout")
     }
+
+    /// When it happened: "Started 6:02 PM" while live, "6:02 – 7:15 PM" once
+    /// ended, a single time for one ended as it started, and the day first
+    /// when it isn't today.
+    var timeSummary: String {
+        let start = startedAt.formatted(date: .omitted, time: .shortened)
+        let times: String =
+            switch endedAt {
+            case nil: String(localized: "Started \(start)")
+            case let end? where end.timeIntervalSince(startedAt) < 60: start
+            case let end?: "\(start) – \(end.formatted(date: .omitted, time: .shortened))"
+            }
+        guard !Calendar.current.isDateInToday(startedAt) else { return times }
+        return "\(SetFormat.day(startedAt)) · \(times)"
+    }
 }

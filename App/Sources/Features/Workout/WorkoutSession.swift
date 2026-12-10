@@ -74,6 +74,11 @@ final class WorkoutSession {
         selectedEntry?.orderedSets ?? []
     }
 
+    /// An exercise's sets in this workout, in order.
+    func sets(for exerciseID: String) -> [LoggedSet] {
+        workout?.orderedEntries.first { $0.exerciseID == exerciseID }?.orderedSets ?? []
+    }
+
     var weightStep: Double {
         selectedExerciseID.map { library.weightStep(for: $0, in: unit) } ?? Equipment.other.defaultStep(in: unit)
     }
@@ -121,12 +126,6 @@ final class WorkoutSession {
         guard exerciseID != selectedExerciseID else { return }
         changeSelection(to: exerciseID)
         refresh()
-    }
-
-    func selectNeighbor(offset: Int) {
-        let ids = exerciseIDs
-        guard let index = ids.firstIndex(of: selectedExerciseID ?? ""), ids.indices.contains(index + offset) else { return }
-        select(ids[index + offset])
     }
 
     func addExercise(_ exerciseID: String) {
@@ -296,8 +295,10 @@ final class WorkoutSession {
         isClosed = true
     }
 
-    func deleteWorkout() {
-        guard let store else { return }
+    /// Deletes the workout and closes the session. `store` is for screens
+    /// that show the workout without configuring the session first.
+    func deleteWorkout(using store: WorkoutStore? = nil) {
+        guard let store = store ?? self.store else { return }
         if let workout {
             self.workout = nil
             undoableSet = nil

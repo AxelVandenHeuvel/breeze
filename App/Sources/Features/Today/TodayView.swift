@@ -179,24 +179,3 @@ struct WorkoutSummaryRow: View {
         }
     }
 }
-
-/// A workout pushed onto a navigation stack, such as an earlier workout or
-/// one on a day opened from the calendar. Fully editable, and it goes back
-/// once the workout is deleted or a draft is discarded.
-struct PastWorkoutView: View {
-    @State private var session: WorkoutSession
-    @Environment(\.dismiss) private var dismiss
-
-    init(workout: Workout) {
-        self.init(session: WorkoutSession(workout: workout))
-    }
-
-    init(session: WorkoutSession) {
-        _session = State(initialValue: session)
-    }
-
-    var body: some View {
-        WorkoutScreen(session: session)
-            .onChange(of: session.isClosed) { if session.isClosed { dismiss() } }
-    }
-}

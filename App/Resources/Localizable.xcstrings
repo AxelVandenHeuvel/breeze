@@ -4,8 +4,21 @@
     "“%@” already exists. Pick it instead, or use a different name." : {
 
     },
+    "%@ · Saves when you log a set" : {
+
+    },
     "%@ in reserve" : {
 
+    },
+    "%@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
     },
     "%@%@, %lld reps" : {
       "localizations" : {
@@ -43,7 +56,20 @@
     "^[%lld set](inflect: true)" : {
 
     },
-    "A day holds up to %lld workouts. Add this to one of today's instead." : {
+    "^[%lld workout](inflect: true) this month" : {
+
+    },
+    "^[%lld workout](inflect: true): %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "^[%1$lld workout](inflect: true): %2$@"
+          }
+        }
+      }
+    },
+    "A day holds up to %lld workouts. Add this to one of that day's workouts instead." : {
 
     },
     "Add a movement to start logging." : {
@@ -95,9 +121,6 @@
 
     },
     "Couldn't save" : {
-
-    },
-    "Couldn't start the workout" : {
 
     },
     "Create" : {
@@ -202,16 +225,25 @@
     "New workout" : {
 
     },
+    "Next Month" : {
+
+    },
     "No exercises" : {
 
     },
     "No sets yet" : {
 
     },
+    "No template" : {
+
+    },
     "No templates" : {
 
     },
     "No templates yet" : {
+
+    },
+    "No workouts this month" : {
 
     },
     "None" : {
@@ -229,7 +261,7 @@
     "Paused reps, belt, tempo…" : {
 
     },
-    "Please try again." : {
+    "Previous Month" : {
 
     },
     "Ready when you are" : {
@@ -304,10 +336,13 @@
     "Templates for your split appear here." : {
 
     },
-    "That's %lld workouts today, the daily limit. Add to one above." : {
+    "That day hasn't happened yet" : {
 
     },
-    "That's four workouts today" : {
+    "That day is full" : {
+
+    },
+    "That's %lld workouts, the daily limit. Add to one above." : {
 
     },
     "The note carries forward to the next set." : {
@@ -321,6 +356,19 @@
     },
     "Today" : {
 
+    },
+    "Today, %@" : {
+
+    },
+    "Today, %@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Today, %1$@, %2$@"
+          }
+        }
+      }
     },
     "Turn it on in Settings > Apple Intelligence & Siri." : {
 
@@ -349,10 +397,13 @@
     "Workout" : {
 
     },
-    "Yesterday" : {
+    "Workouts" : {
 
     },
-    "Your training month appears here." : {
+    "Workouts can go on today or an earlier day." : {
+
+    },
+    "Yesterday" : {
 
     }
   },
