@@ -35,15 +35,22 @@ struct ExerciseList: View {
                         .frame(height: 20)
                 }
             }
-            .onChange(of: session.selectedExerciseID, initial: true) { _, id in
-                guard let id else { return }
-                withAnimation(.snappy) { proxy.scrollTo(id, anchor: .top) }
-            }
-            .onChange(of: session.currentSets.count) {
-                guard let last = session.currentSets.last else { return }
-                withAnimation(.snappy) { proxy.scrollTo(last.persistentModelID, anchor: .bottom) }
+            .onChange(of: ScrollTarget(exerciseID: session.selectedExerciseID, setCount: session.currentSets.count), initial: true) { old, new in
+                if old.exerciseID == new.exerciseID, old.setCount != new.setCount {
+                    guard let last = session.currentSets.last else { return }
+                    withAnimation(.snappy) { proxy.scrollTo(last.persistentModelID, anchor: .bottom) }
+                } else if let id = new.exerciseID {
+                    withAnimation(.snappy) { proxy.scrollTo(id, anchor: .top) }
+                }
             }
         }
+    }
+
+    /// What the list scrolls to: the selected exercise when it changes, or
+    /// its last set when a set is logged or deleted.
+    private struct ScrollTarget: Equatable {
+        let exerciseID: String?
+        let setCount: Int
     }
 
     // MARK: Exercise rows

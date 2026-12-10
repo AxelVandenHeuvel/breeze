@@ -128,7 +128,8 @@ Four tabs: Today, Calendar, Templates, Settings.
   Months after the current one are not shown, and future days can't be tapped.
 - Below the grid, a summary shows the month's workout count and how many of each template.
 - Tapping today switches to the Today tab.
-- Tapping any other day opens that day's workout screen, fully editable.
+- Tapping any other day opens that day's screen.
+  Its workouts open read-only, with Edit to make changes.
 - Workouts can be added to an earlier day from there, to fill in a forgotten session:
   - The workout starts at the current time of day on that date and is already ended.
   - It never ends or replaces today's live workout.

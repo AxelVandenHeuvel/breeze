@@ -24,7 +24,7 @@ struct PastWorkoutView: View {
 
     var body: some View {
         Group {
-            if isEditing || session.workout == nil {
+            if isEditing {
                 WorkoutScreen(session: session, onDone: { withAnimation(.snappy) { isEditing = false } })
             } else if let workout = session.workout {
                 WorkoutOverview(session: session, workout: workout, onEdit: { withAnimation(.snappy) { isEditing = true } })

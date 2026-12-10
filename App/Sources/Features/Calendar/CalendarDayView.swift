@@ -3,7 +3,8 @@ import SwiftData
 import SwiftUI
 
 /// An earlier day opened from the calendar: the same screen as Today with no
-/// live workout. Its workouts open fully editable, and more can be added.
+/// live workout. Its workouts open read-only with Edit for changes, and more
+/// can be added.
 struct CalendarDayView: View {
     let day: Date
 
