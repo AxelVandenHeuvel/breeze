@@ -22,13 +22,16 @@ enum SetFormat {
         "\(weight(set.weight, unit: unit, step: step, equipment: equipment)) × \(set.reps)"
     }
 
-    /// "Today", "Yesterday", or a short date such as "Tue, Dec 1".
+    /// "Today", "Yesterday", or a short date such as "Tue, Dec 1", with the
+    /// year when it isn't this year: "Mon, Dec 1, 2025".
     static func day(_ date: Date, now: Date = .now, calendar: Calendar = .current) -> String {
         if calendar.isDate(date, inSameDayAs: now) { return String(localized: "Today") }
         if let yesterday = calendar.date(byAdding: .day, value: -1, to: now), calendar.isDate(date, inSameDayAs: yesterday) {
             return String(localized: "Yesterday")
         }
-        return date.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day())
+        let style = Date.FormatStyle.dateTime.weekday(.abbreviated).month(.abbreviated).day()
+        if calendar.isDate(date, equalTo: now, toGranularity: .year) { return date.formatted(style) }
+        return date.formatted(style.year())
     }
 
     /// "225 lb × 8".
@@ -91,5 +94,20 @@ extension UIColor {
 extension Workout {
     var displayName: String {
         template?.name ?? String(localized: "Workout")
+    }
+
+    /// When it happened: "Started 6:02 PM" while live, "6:02 – 7:15 PM" once
+    /// ended, a single time for one ended as it started, and the day first
+    /// when it isn't today.
+    var timeSummary: String {
+        let start = startedAt.formatted(date: .omitted, time: .shortened)
+        let times: String =
+            switch endedAt {
+            case nil: String(localized: "Started \(start)")
+            case let end? where end.timeIntervalSince(startedAt) < 60: start
+            case let end?: "\(start) – \(end.formatted(date: .omitted, time: .shortened))"
+            }
+        guard !Calendar.current.isDateInToday(startedAt) else { return times }
+        return "\(SetFormat.day(startedAt)) · \(times)"
     }
 }

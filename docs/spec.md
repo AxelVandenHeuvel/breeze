@@ -120,10 +120,21 @@ Four tabs: Today, Calendar, Templates, Settings.
 
 ### Calendar
 
-- Monthly calendar.
+- Monthly calendar, starting on the locale's first weekday.
 - Each day cell shows a ring split into equal colored arcs, one per workout, using each workout's template color or gray.
+  Arcs go clockwise from the top in the order the workouts started.
+- Chevrons or a horizontal swipe move between months.
+  A "Today" button returns to the current month.
+  Months after the current one are not shown, and future days can't be tapped.
+- Below the grid, a summary shows the month's workout count and how many of each template.
 - Tapping today switches to the Today tab.
-- Tapping any other day opens that day's workout screen, fully editable.
+- Tapping any other day opens that day's screen.
+  Its workouts open read-only, with Edit to make changes.
+- Workouts can be added to an earlier day from there, to fill in a forgotten session:
+  - The workout starts at the current time of day on that date and is already ended.
+  - It never ends or replaces today's live workout.
+  - Its sets are stamped on that date.
+  - The 4-workout limit applies to that day.
 
 ### Today
 
@@ -131,19 +142,21 @@ Four tabs: Today, Calendar, Templates, Settings.
 - "Start template" lists templates with the one unused for the longest at the top, so splits rotate naturally.
 - With workouts present: the live workout fills the screen, and earlier workouts from today collapse into summary rows at the top.
 - Past days opened from the calendar use the same screen with no live workout.
+  Their workouts open read-only until Edit is tapped.
 
 ### Workout screen
 
 From top to bottom:
 
-1. Exercise strip: horizontal list of the workout's exercises.
-   Tap or swipe to switch, long-press and drag to reorder, "+" at the end to add.
-2. Current exercise: name and today's logged sets.
-   Logged set rows support swipe-to-delete and tap-to-edit, which reopens the pad.
-3. "Last: 225 × 8" hint, which expands to show last session's full set list.
-4. Chip row: set type, RPE, note.
-5. Pad: the bottom ~40% of the screen.
-6. Bottom row: "Log set" (about 3/4 width) and the mic (the rest), mirrored by the handedness setting.
+1. Exercise list: the workout's exercises top to bottom, scrolling vertically, never sideways.
+   Each exercise shows its logged sets beside it on one line, such as "135 × 10 · 185 × 8".
+   The selected exercise is highlighted and lists its sets as rows instead.
+   Those rows support swipe-to-delete and tap-to-edit, which reopens the pad.
+   Tap another exercise to switch, long-press and drag to reorder, "Add movement" at the end.
+2. "Last: 225 × 8" hint, which expands to show last session's full set list.
+3. Chip row: set type, RPE, note.
+4. Pad: the bottom ~40% of the screen.
+5. Bottom row: "Log set" (about 3/4 width) and the mic (the rest), mirrored by the handedness setting.
 
 Behavior:
 
@@ -154,7 +167,10 @@ Behavior:
   Undoing the set that started a workout removes the workout, and the screen goes back to its unsaved exercise list.
 - Before the first set, the exercise list is a draft that is not saved, so an abandoned draft never leaves an empty workout on the calendar.
 - Editing a logged set keeps what was dialed in for the next set and restores it afterwards.
-- Long-press an exercise in the strip to drag it, move it left or right, or remove it.
+- An ended workout, whether earlier today or on another day, opens read-only: every exercise with all of its sets, and no pad.
+  Edit brings up the workout screen, and Done goes back.
+  A workout just added to an earlier day opens straight to logging.
+- Long-press an exercise in the list to drag it, move it up or down, or remove it.
   Removing an exercise with logged sets asks for confirmation first.
 
 ### The pad

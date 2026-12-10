@@ -49,3 +49,9 @@ swiftlint lint --strict
 
 `scripts/test-kit.sh` runs BreezeKit's tests and also works with only the Command Line Tools installed.
 The full suite, including UI tests, runs in Xcode or CI with `xcodebuild test -scheme Breeze`.
+
+## Trying it with sample data
+
+Debug builds launched with `-ui-testing -sample-data` start from an in-memory store holding a few templates and a week of workouts, so the calendar has rings to show.
+In Xcode, add both arguments under Product > Scheme > Edit Scheme > Run > Arguments.
+Nothing is saved, and your real data is never touched.

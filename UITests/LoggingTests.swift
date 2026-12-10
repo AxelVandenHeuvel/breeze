@@ -25,7 +25,7 @@ final class LoggingTests: XCTestCase {
     func testLogSetWithPadThenUndo() throws {
         let app = launchAndAdd(search: "bench press", pick: "bench-press")
 
-        XCTAssertEqual(app.staticTexts["currentExerciseName"].label, "Bench Press")
+        XCTAssertEqual(app.buttons["currentExerciseName"].label, "Bench Press")
         let pad = app.otherElements["pad"]
         XCTAssertTrue(pad.waitForExistence(timeout: 5))
         XCTAssertEqual(pad.value as? String, "45 lb, 8 reps")
@@ -46,7 +46,7 @@ final class LoggingTests: XCTestCase {
         XCTAssertTrue(app.buttons["setRow"].waitForNonExistence(timeout: 5))
         // Undoing the only set removes the workout but keeps the movement.
         XCTAssertFalse(app.buttons["endWorkoutButton"].exists)
-        XCTAssertEqual(app.staticTexts["currentExerciseName"].label, "Bench Press")
+        XCTAssertEqual(app.buttons["currentExerciseName"].label, "Bench Press")
     }
 
     @MainActor
@@ -58,6 +58,66 @@ final class LoggingTests: XCTestCase {
 
         XCTAssertTrue(app.staticTexts["Earlier today"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["addMovementButton"].exists)
+    }
+
+    /// An ended workout opens to read, not to the pad. Edit brings the pad
+    /// up, and deleting from the read-only view goes back to the day
+    /// without passing through the logging screen.
+    @MainActor
+    func testEarlierWorkoutTodayOpensReadOnlyAndDeletes() throws {
+        let app = launchAndAdd(search: "deadlift", pick: "deadlift")
+        app.buttons["logSetButton"].tap()
+        app.buttons["endWorkoutButton"].tap()
+        XCTAssertTrue(app.staticTexts["Earlier today"].waitForExistence(timeout: 5))
+
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Workout'")).firstMatch.tap()
+        let edit = app.buttons["editWorkoutButton"]
+        XCTAssertTrue(edit.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Deadlift"].exists)
+        XCTAssertFalse(app.otherElements["pad"].exists)
+
+        edit.tap()
+        XCTAssertTrue(app.otherElements["pad"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["endWorkoutButton"].exists)
+        app.buttons["doneEditingButton"].tap()
+        XCTAssertTrue(edit.waitForExistence(timeout: 5))
+
+        app.buttons["More"].tap()
+        app.buttons["Delete Workout"].firstMatch.tap()
+        app.buttons.matching(NSPredicate(format: "label == 'Delete Workout'")).allElementsBoundByIndex.last!.tap()
+        for _ in 0..<5 {
+            XCTAssertFalse(app.otherElements["pad"].exists, "the pad showed while deleting")
+        }
+        XCTAssertTrue(app.buttons["addMovementButton"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["Earlier today"].exists)
+    }
+
+    /// Exercises stack top to bottom, each with its sets beside it, so a
+    /// workout reads at a glance without switching.
+    @MainActor
+    func testEveryExerciseShowsItsSetsInTheList() throws {
+        let app = launchAndAdd(search: "bench press", pick: "bench-press")
+        app.buttons["logSetButton"].tap()
+        app.buttons["logSetButton"].tap()
+
+        app.buttons["addExerciseButton"].tap()
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap()
+        search.typeText("deadlift")
+        app.buttons["exercise-deadlift"].firstMatch.tap()
+
+        let current = app.buttons["currentExerciseName"]
+        XCTAssertTrue(current.waitForExistence(timeout: 5))
+        XCTAssertEqual(current.label, "Deadlift")
+        let bench = app.buttons.matching(identifier: "exerciseRow").firstMatch
+        XCTAssertEqual(bench.label, "Bench Press")
+        XCTAssertEqual(bench.value as? String, "45 × 8 · 45 × 8")
+
+        // Tapping it switches back and shows its sets as rows.
+        bench.tap()
+        XCTAssertEqual(current.label, "Bench Press")
+        XCTAssertEqual(app.buttons.matching(identifier: "setRow").count, 2)
     }
 
     /// Natural language arrives in a later build, so the mic explains itself:

@@ -1,5 +1,411 @@
 {
   "sourceLanguage" : "en",
-  "strings" : {},
+  "strings" : {
+    "“%@” already exists. Pick it instead, or use a different name." : {
+
+    },
+    "%@ · Saves when you log a set" : {
+
+    },
+    "%@ in reserve" : {
+
+    },
+    "%@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%@%@, %lld reps" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@%2$@, %3$lld reps"
+          }
+        }
+      }
+    },
+    "^[%lld exercise](inflect: true) · ^[%lld set](inflect: true)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "^[%1$lld exercise](inflect: true) · ^[%2$lld set](inflect: true)"
+          }
+        }
+      }
+    },
+    "^[%lld exercise](inflect: true) · last %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "^[%1$lld exercise](inflect: true) · last %2$@"
+          }
+        }
+      }
+    },
+    "^[%lld exercise](inflect: true) · not done yet" : {
+
+    },
+    "^[%lld set](inflect: true)" : {
+
+    },
+    "^[%lld workout](inflect: true) this month" : {
+
+    },
+    "^[%lld workout](inflect: true): %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "^[%1$lld workout](inflect: true): %2$@"
+          }
+        }
+      }
+    },
+    "A day holds up to %lld workouts. Add this to one of that day's workouts instead." : {
+
+    },
+    "Add a movement to start logging." : {
+
+    },
+    "Add movement" : {
+
+    },
+    "Add Movement" : {
+
+    },
+    "All exercises" : {
+
+    },
+    "All of its exercises and sets will be deleted." : {
+
+    },
+    "Apple Intelligence is still getting ready. Try again in a little while." : {
+
+    },
+    "Barbell" : {
+
+    },
+    "Bodyweight" : {
+
+    },
+    "BW" : {
+
+    },
+    "BW+%@" : {
+
+    },
+    "Cable" : {
+
+    },
+    "Calendar" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Cancel editing" : {
+
+    },
+    "Changes the set type" : {
+
+    },
+    "Clear RPE" : {
+
+    },
+    "Couldn't save" : {
+
+    },
+    "Create" : {
+
+    },
+    "Create “%@”" : {
+
+    },
+    "Create custom exercise" : {
+
+    },
+    "Create one in the Templates tab to start your split in one tap." : {
+
+    },
+    "Delete" : {
+
+    },
+    "Delete this workout?" : {
+
+    },
+    "Delete Workout" : {
+
+    },
+    "Discard" : {
+
+    },
+    "Drop" : {
+
+    },
+    "Drop set" : {
+
+    },
+    "Dumbbell" : {
+
+    },
+    "Earlier" : {
+
+    },
+    "Earlier today" : {
+
+    },
+    "Editing" : {
+
+    },
+    "Edits this set" : {
+
+    },
+    "End" : {
+
+    },
+    "Equipment" : {
+
+    },
+    "Failure" : {
+
+    },
+    "Fewer reps" : {
+
+    },
+    "First time? Dial it in below." : {
+
+    },
+    "In this workout" : {
+
+    },
+    "Its ^[%lld logged set](inflect: true) will be deleted." : {
+
+    },
+    "Last: %@" : {
+
+    },
+    "Log set" : {
+
+    },
+    "Logged %@" : {
+
+    },
+    "Machine" : {
+
+    },
+    "More" : {
+
+    },
+    "More reps" : {
+
+    },
+    "Move Left" : {
+
+    },
+    "Move Right" : {
+
+    },
+    "Name" : {
+
+    },
+    "Needs Apple Intelligence" : {
+
+    },
+    "New exercise" : {
+
+    },
+    "New workout" : {
+
+    },
+    "Next Month" : {
+
+    },
+    "No exercises" : {
+
+    },
+    "No sets yet" : {
+
+    },
+    "No template" : {
+
+    },
+    "No templates" : {
+
+    },
+    "No templates yet" : {
+
+    },
+    "No workouts this month" : {
+
+    },
+    "None" : {
+
+    },
+    "Note" : {
+
+    },
+    "OK" : {
+
+    },
+    "Other" : {
+
+    },
+    "Paused reps, belt, tempo…" : {
+
+    },
+    "Previous Month" : {
+
+    },
+    "Ready when you are" : {
+
+    },
+    "Remove" : {
+
+    },
+    "Remove %@?" : {
+
+    },
+    "rep" : {
+
+    },
+    "reps" : {
+
+    },
+    "Results" : {
+
+    },
+    "RPE" : {
+
+    },
+    "RPE %@" : {
+
+    },
+    "Save" : {
+
+    },
+    "Save set" : {
+
+    },
+    "Search exercises" : {
+
+    },
+    "Settings" : {
+
+    },
+    "Something went wrong saving that change. Please try again." : {
+
+    },
+    "Speak or type sets" : {
+
+    },
+    "Speaking and typing sets arrives in a later build." : {
+
+    },
+    "Speaking and typing sets uses Apple Intelligence on iOS 26 or later." : {
+
+    },
+    "Start from a template or add your first movement." : {
+
+    },
+    "Start template" : {
+
+    },
+    "Started %@" : {
+
+    },
+    "Starts when you log a set" : {
+
+    },
+    "Suggested" : {
+
+    },
+    "Swipe up or down to change the weight. Use actions to change reps." : {
+
+    },
+    "Templates" : {
+
+    },
+    "Templates for your split appear here." : {
+
+    },
+    "That day hasn't happened yet" : {
+
+    },
+    "That day is full" : {
+
+    },
+    "That's %lld workouts, the daily limit. Add to one above." : {
+
+    },
+    "The note carries forward to the next set." : {
+
+    },
+    "This device doesn't support it, but everything else in Breeze works." : {
+
+    },
+    "To failure" : {
+
+    },
+    "Today" : {
+
+    },
+    "Today, %@" : {
+
+    },
+    "Today, %@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Today, %1$@, %2$@"
+          }
+        }
+      }
+    },
+    "Turn it on in Settings > Apple Intelligence & Siri." : {
+
+    },
+    "Undo" : {
+
+    },
+    "Units, hand and your exercise library appear here." : {
+
+    },
+    "Unknown exercise" : {
+
+    },
+    "Voice logging is on the way" : {
+
+    },
+    "Warm-up" : {
+
+    },
+    "Weight and reps" : {
+
+    },
+    "Working" : {
+
+    },
+    "Workout" : {
+
+    },
+    "Workouts" : {
+
+    },
+    "Workouts can go on today or an earlier day." : {
+
+    },
+    "Yesterday" : {
+
+    }
+  },
   "version" : "1.0"
 }

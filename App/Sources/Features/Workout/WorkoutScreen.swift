@@ -2,11 +2,14 @@ import BreezeKit
 import SwiftData
 import SwiftUI
 
-/// Logging for one workout: exercise strip, sets, last-session hint, chips,
-/// pad and the Log set row, top to bottom. Used for the live workout, for
-/// drafts, and for earlier workouts.
+/// Logging for one workout: the exercise list with sets, last-session hint,
+/// chips, pad and the Log set row, top to bottom. Used for the live workout,
+/// for drafts, and for editing earlier workouts.
 struct WorkoutScreen: View {
     @Bindable var session: WorkoutSession
+    /// Leaves editing for an ended workout's read-only view. Nil for the
+    /// live workout and drafts.
+    var onDone: (() -> Void)?
 
     @Environment(\.modelContext) private var context
     @Environment(\.exerciseLibrary) private var library
@@ -26,8 +29,6 @@ struct WorkoutScreen: View {
     var body: some View {
         GeometryReader { geometry in
             VStack(spacing: 12) {
-                ExerciseStrip(session: session, onAdd: { addingExercise = true }, onRemove: requestRemoval)
-                    .padding(.top, 4)
                 currentExercise
                 ChipRow(session: session, hapticsEnabled: hapticsEnabled)
                     .padding(.horizontal)
@@ -60,11 +61,7 @@ struct WorkoutScreen: View {
         } message: {
             Text("All of its exercises and sets will be deleted.")
         }
-        .alert(session.alert?.title ?? "", isPresented: isShowingAlert, presenting: session.alert) { _ in
-            Button("OK", role: .cancel) {}
-        } message: { alert in
-            Text(alert.message)
-        }
+        .sessionAlert($session.alert)
         .onAppear(perform: configure)
         .onChange(of: library) { configure() }
         .onChange(of: unit) { configure() }
@@ -72,19 +69,9 @@ struct WorkoutScreen: View {
     }
 
     @ViewBuilder private var currentExercise: some View {
-        if let id = session.selectedExerciseID {
+        if session.selectedExerciseID != nil {
             VStack(alignment: .leading, spacing: 8) {
-                Text(session.library.name(for: id))
-                    .font(.title2.weight(.bold))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                    .padding(.horizontal)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .contentShape(Rectangle())
-                    .gesture(switchExerciseSwipe)
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityIdentifier("currentExerciseName")
-                SetList(session: session)
+                ExerciseList(session: session, onAdd: { addingExercise = true }, onRemove: requestRemoval)
                     .frame(maxHeight: .infinity)
                     .overlay(alignment: .bottom) {
                         UndoBanner(session: session)
@@ -107,19 +94,16 @@ struct WorkoutScreen: View {
         }
     }
 
-    private var switchExerciseSwipe: some Gesture {
-        DragGesture(minimumDistance: 24)
-            .onEnded { value in
-                guard abs(value.translation.width) > abs(value.translation.height) * 1.5 else { return }
-                withAnimation(.snappy) { session.selectNeighbor(offset: value.translation.width < 0 ? 1 : -1) }
-            }
-    }
-
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
         if session.workout?.isLive == true {
             ToolbarItem(placement: .topBarTrailing) {
                 Button("End") { session.endWorkout() }
                     .accessibilityIdentifier("endWorkoutButton")
+            }
+        } else if let onDone, session.workout != nil {
+            ToolbarItem(placement: .confirmationAction) {
+                Button("Done", action: onDone)
+                    .accessibilityIdentifier("doneEditingButton")
             }
         }
         ToolbarItem(placement: .topBarTrailing) {
@@ -134,10 +118,11 @@ struct WorkoutScreen: View {
     }
 
     private var subtitle: String {
-        guard let workout = session.workout else { return String(localized: "Starts when you log a set") }
-        let start = workout.startedAt.formatted(date: .omitted, time: .shortened)
-        guard let end = workout.endedAt else { return String(localized: "Started \(start)") }
-        return "\(start) – \(end.formatted(date: .omitted, time: .shortened))"
+        guard let workout = session.workout else {
+            guard let day = session.draftDay else { return String(localized: "Starts when you log a set") }
+            return String(localized: "\(SetFormat.day(day)) · Saves when you log a set")
+        }
+        return workout.timeSummary
     }
 
     private var removalTitle: String {
@@ -146,10 +131,6 @@ struct WorkoutScreen: View {
 
     private var isConfirmingRemoval: Binding<Bool> {
         Binding(get: { exercisePendingRemoval != nil }, set: { if !$0 { exercisePendingRemoval = nil } })
-    }
-
-    private var isShowingAlert: Binding<Bool> {
-        Binding(get: { session.alert != nil }, set: { if !$0 { session.alert = nil } })
     }
 
     /// Exercises with sets need a confirmation; empty ones go right away.
@@ -166,10 +147,26 @@ struct WorkoutScreen: View {
     }
 }
 
+extension View {
+    /// Shows a session problem with an OK button.
+    func sessionAlert(_ alert: Binding<SessionAlert?>) -> some View {
+        self.alert(
+            alert.wrappedValue?.title ?? "",
+            isPresented: Binding(get: { alert.wrappedValue != nil }, set: { if !$0 { alert.wrappedValue = nil } }),
+            presenting: alert.wrappedValue
+        ) { _ in
+            Button("OK", role: .cancel) {}
+        } message: { alert in
+            Text(alert.message)
+        }
+    }
+}
+
 extension SessionAlert {
     fileprivate var title: String {
         switch self {
-        case .dayFull: String(localized: "That's four workouts today")
+        case .dayFull: String(localized: "That day is full")
+        case .futureDay: String(localized: "That day hasn't happened yet")
         case .saveFailed: String(localized: "Couldn't save")
         }
     }
@@ -179,7 +176,8 @@ extension SessionAlert {
         case .dayFull:
             String(
                 localized:
-                    "A day holds up to \(WorkoutRules.maxWorkoutsPerDay) workouts. Add this to one of today's instead.")
+                    "A day holds up to \(WorkoutRules.maxWorkoutsPerDay) workouts. Add this to one of that day's workouts instead.")
+        case .futureDay: String(localized: "Workouts can go on today or an earlier day.")
         case .saveFailed: String(localized: "Something went wrong saving that change. Please try again.")
         }
     }
