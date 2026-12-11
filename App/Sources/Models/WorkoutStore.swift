@@ -144,6 +144,21 @@ struct WorkoutStore {
         if changed { try context.save() }
     }
 
+    /// Detaches a workout from its template: it turns gray, keeps the
+    /// exercises that have logged sets, and drops the ones that don't.
+    func removeTemplate(from workout: Workout) throws {
+        guard workout.template != nil else { return }
+        workout.template = nil
+        let entries = workout.orderedEntries
+        let empty = Set(
+            WorkoutRules.entriesToRemoveOnTemplateUnlink(
+                entries.map { (id: $0.persistentModelID, loggedSetCount: $0.sets?.count ?? 0) }))
+        for entry in entries where empty.contains(entry.persistentModelID) {
+            context.delete(entry)
+        }
+        try renumber(entries.filter { !empty.contains($0.persistentModelID) })
+    }
+
     func delete(_ workout: Workout) throws {
         context.delete(workout)
         try context.save()

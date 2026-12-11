@@ -44,6 +44,8 @@ struct WorkoutOverview: View {
     @Environment(\.exerciseLibrary) private var library
     @AppStorage(SettingsKey.unit) private var unit = WeightUnit.pounds
     @State private var confirmingDelete = false
+    @State private var confirmingTemplateRemoval = false
+    @State private var removalFailed = false
 
     var body: some View {
         List {
@@ -84,9 +86,21 @@ struct WorkoutOverview: View {
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Menu("More", systemImage: "ellipsis") {
+                    if workout.template != nil {
+                        Button("Remove Template", systemImage: "rectangle.badge.minus") { confirmingTemplateRemoval = true }
+                    }
                     Button("Delete Workout", systemImage: "trash", role: .destructive) { confirmingDelete = true }
                 }
             }
+        }
+        .removeTemplateConfirmation(
+            isPresented: $confirmingTemplateRemoval, templateName: workout.template?.name ?? "",
+            onRemove: removeTemplate
+        )
+        .alert("Couldn't remove the template", isPresented: $removalFailed) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Please try again.")
         }
         .confirmationDialog("Delete this workout?", isPresented: $confirmingDelete, titleVisibility: .visible) {
             Button("Delete Workout", role: .destructive) {
@@ -94,6 +108,14 @@ struct WorkoutOverview: View {
             }
         } message: {
             Text("All of its exercises and sets will be deleted.")
+        }
+    }
+
+    private func removeTemplate() {
+        do {
+            try withAnimation { try WorkoutStore(context: context).removeTemplate(from: workout) }
+        } catch {
+            removalFailed = true
         }
     }
 }

@@ -109,7 +109,7 @@ A set records:
 - Applying a template always creates a new workout that copies the template's exercise list and keeps a reference to the template for name and color.
 - Editing a template only happens in the template editor and never changes past workouts.
 - Deleting a template archives it, so past workouts keep their name and color.
-- Removing a template from a workout:
+- Removing a template from a workout, from the workout's "More" menu after a confirmation:
   - Clears the workout's template name and color, turning it gray.
   - Keeps exercises that have logged sets.
   - Deletes exercises that have no logged sets.
@@ -117,6 +117,19 @@ A set records:
 ## Navigation
 
 Four tabs: Today, Calendar, Templates, Settings.
+
+### Templates tab
+
+- Lists active templates by name, each with its color, exercise count and when it was last done.
+- "+" opens the template editor for a new template, offered the first color no active template uses.
+- Tapping a template opens the editor for it.
+  Swipe or the editor's "Delete Template" deletes it after a confirmation.
+- The editor has a name, a grid of the 12 colors and the exercise list.
+  Colors other templates use carry a small dot, but can still be picked.
+  Exercises are added with the same picker as the workout screen, reordered by dragging, and removed by swiping or the delete control.
+  A template needs a name to save, and the same exercise appears at most once.
+- Nothing changes until Save.
+  Cancel with unsaved changes asks before discarding them.
 
 ### Calendar
 

@@ -3,19 +3,6 @@ import SwiftUI
 // Placeholder screens for the tab shell. Each is replaced by its real
 // feature in the build order from docs/spec.md.
 
-struct TemplatesView: View {
-    var body: some View {
-        NavigationStack {
-            ContentUnavailableView(
-                "No templates",
-                systemImage: "list.bullet.rectangle",
-                description: Text("Templates for your split appear here.")
-            )
-            .navigationTitle("Templates")
-        }
-    }
-}
-
 struct SettingsView: View {
     var body: some View {
         NavigationStack {
