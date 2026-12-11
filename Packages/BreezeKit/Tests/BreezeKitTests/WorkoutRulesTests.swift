@@ -53,6 +53,20 @@ struct WorkoutRulesTests {
         #expect(ordered == ["Arms", "Legs", "Pull", "Push"])
     }
 
+    @Test func luminanceMatchesWCAGReferencePoints() {
+        // Reference values from the WCAG 2 relative luminance definition.
+        #expect(TemplateColor.Hex.relativeLuminance(0x000000) == 0)
+        #expect(abs(TemplateColor.Hex.relativeLuminance(0xFFFFFF) - 1) < 0.0001)
+        #expect(abs(TemplateColor.Hex.relativeLuminance(0xFF0000) - 0.2126) < 0.0001)
+        #expect(abs(TemplateColor.Hex.relativeLuminance(0x808080) - 0.2159) < 0.0001)
+    }
+
+    @Test func lightSwatchesGetADarkMark() {
+        let hex = TemplateColor.Hex(light: 0x3E63DD, dark: 0xF5E147)
+        #expect(!hex.wantsDarkMark(inDarkMode: false), "white reads best on a deep blue")
+        #expect(hex.wantsDarkMark(inDarkMode: true), "white disappears on a pale yellow")
+    }
+
     @Test func suggestsUnusedColor() {
         #expect(TemplateColor.suggestion(excluding: []) == .red)
         #expect(TemplateColor.suggestion(excluding: [.red, .orange]) == .amber)

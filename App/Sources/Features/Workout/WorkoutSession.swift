@@ -308,6 +308,17 @@ final class WorkoutSession {
         isClosed = true
     }
 
+    /// Detaches the workout from its template, dropping exercises with no
+    /// sets. Selection moves on if the selected exercise went with them.
+    func removeTemplate() {
+        guard let store, let workout else { return }
+        perform { try store.removeTemplate(from: workout) }
+        if !exerciseIDs.contains(selectedExerciseID ?? "") {
+            changeSelection(to: exerciseIDs.first)
+        }
+        refresh()
+    }
+
     /// Closes a draft without saving anything.
     func discardDraft() {
         guard workout == nil else { return }

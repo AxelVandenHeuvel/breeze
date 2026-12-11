@@ -111,3 +111,23 @@ extension Workout {
         return "\(SetFormat.day(startedAt)) · \(times)"
     }
 }
+
+extension TemplateColor {
+    /// The color's name, for VoiceOver.
+    var label: LocalizedStringResource {
+        switch self {
+        case .red: "Red"
+        case .orange: "Orange"
+        case .amber: "Amber"
+        case .yellow: "Yellow"
+        case .lime: "Lime"
+        case .green: "Green"
+        case .teal: "Teal"
+        case .cyan: "Cyan"
+        case .blue: "Blue"
+        case .indigo: "Indigo"
+        case .purple: "Purple"
+        case .pink: "Pink"
+        }
+    }
+}

@@ -21,6 +21,7 @@ struct WorkoutScreen: View {
     @State private var addingExercise = false
     @State private var exercisePendingRemoval: String?
     @State private var confirmingDelete = false
+    @State private var confirmingTemplateRemoval = false
 
     private var barWeight: Weight {
         barWeightKilograms.map(Weight.init(kilograms:)) ?? BarWeight.standard(for: unit)
@@ -61,6 +62,10 @@ struct WorkoutScreen: View {
         } message: {
             Text("All of its exercises and sets will be deleted.")
         }
+        .removeTemplateConfirmation(
+            isPresented: $confirmingTemplateRemoval, templateName: session.workout?.template?.name ?? "",
+            onRemove: { withAnimation { session.removeTemplate() } }
+        )
         .sessionAlert($session.alert)
         .onAppear(perform: configure)
         .onChange(of: library) { configure() }
@@ -111,6 +116,9 @@ struct WorkoutScreen: View {
                 if session.workout == nil {
                     Button("Discard", systemImage: "xmark", role: .destructive) { session.discardDraft() }
                 } else {
+                    if session.workout?.template != nil {
+                        Button("Remove Template", systemImage: "rectangle.badge.minus") { confirmingTemplateRemoval = true }
+                    }
                     Button("Delete Workout", systemImage: "trash", role: .destructive) { confirmingDelete = true }
                 }
             }
@@ -148,6 +156,17 @@ struct WorkoutScreen: View {
 }
 
 extension View {
+    /// Confirms detaching a workout from its template.
+    func removeTemplateConfirmation(isPresented: Binding<Bool>, templateName: String, onRemove: @escaping () -> Void) -> some View {
+        confirmationDialog(
+            String(localized: "Remove \(templateName) from this workout?"), isPresented: isPresented, titleVisibility: .visible
+        ) {
+            Button("Remove Template", role: .destructive, action: onRemove)
+        } message: {
+            Text("The workout turns gray. Exercises with logged sets stay, and ones without sets are removed.")
+        }
+    }
+
     /// Shows a session problem with an OK button.
     func sessionAlert(_ alert: Binding<SessionAlert?>) -> some View {
         self.alert(

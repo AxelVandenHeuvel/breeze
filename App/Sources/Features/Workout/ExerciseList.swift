@@ -35,9 +35,10 @@ struct ExerciseList: View {
                         .frame(height: 20)
                 }
             }
+            // The list opens at the top, where the selection starts, so only
+            // changes scroll.
             .onChange(
-                of: ScrollTarget(exerciseID: session.selectedExerciseID, setCount: session.currentSets.count),
-                initial: true
+                of: ScrollTarget(exerciseID: session.selectedExerciseID, setCount: session.currentSets.count)
             ) { old, new in
                 if old.exerciseID == new.exerciseID, old.setCount != new.setCount {
                     guard let last = session.currentSets.last else { return }

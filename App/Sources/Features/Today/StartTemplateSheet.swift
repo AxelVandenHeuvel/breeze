@@ -27,7 +27,7 @@ struct StartTemplateSheet: View {
                             onStart(template)
                             dismiss()
                         } label: {
-                            row(template)
+                            TemplateRow(template: template)
                         }
                         .buttonStyle(.plain)
                     }
@@ -43,8 +43,13 @@ struct StartTemplateSheet: View {
         }
         .presentationDetents([.medium, .large])
     }
+}
 
-    private func row(_ template: WorkoutTemplate) -> some View {
+/// A template's color, name, size and when it was last done.
+struct TemplateRow: View {
+    let template: WorkoutTemplate
+
+    var body: some View {
         HStack(spacing: 12) {
             Circle()
                 .fill(Color(template.color.hex))

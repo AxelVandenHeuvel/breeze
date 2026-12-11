@@ -14,6 +14,7 @@ struct ExercisePicker: View {
     @Environment(\.exerciseLibrary) private var library
     @State private var query = ""
     @State private var creatingCustom = false
+    @FocusState private var searchFocused: Bool
 
     private var results: [CatalogExercise] {
         library.index.search(query)
@@ -45,6 +46,7 @@ struct ExercisePicker: View {
             }
             .listStyle(.insetGrouped)
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search exercises")
+            .searchFocused($searchFocused)
             .navigationTitle("Add movement")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -87,6 +89,9 @@ struct ExercisePicker: View {
     }
 
     private func pick(_ id: String) {
+        // Lower the keyboard first, so it doesn't leave with the sheet
+        // halfway through its own animation.
+        searchFocused = false
         onPick(id)
         dismiss()
     }

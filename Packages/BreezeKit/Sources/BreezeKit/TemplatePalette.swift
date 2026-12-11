@@ -11,6 +11,21 @@ public enum TemplateColor: String, Codable, CaseIterable, Sendable {
     public struct Hex: Hashable, Sendable {
         public let light: UInt32
         public let dark: UInt32
+
+        /// Whether a mark drawn on this color, such as a checkmark, should be
+        /// dark rather than white to stay readable.
+        public func wantsDarkMark(inDarkMode: Bool) -> Bool {
+            Self.relativeLuminance(inDarkMode ? dark : light) > 0.4
+        }
+
+        /// WCAG relative luminance of a 0xRRGGBB color, from 0 (black) to 1 (white).
+        static func relativeLuminance(_ rgb: UInt32) -> Double {
+            func linear(_ channel: UInt32) -> Double {
+                let value = Double(channel & 0xFF) / 255
+                return value <= 0.04045 ? value / 12.92 : pow((value + 0.055) / 1.055, 2.4)
+            }
+            return 0.2126 * linear(rgb >> 16) + 0.7152 * linear(rgb >> 8) + 0.0722 * linear(rgb)
+        }
     }
 
     /// Tuned for distinctness on both light and dark backgrounds.
