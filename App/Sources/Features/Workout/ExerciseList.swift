@@ -35,11 +35,14 @@ struct ExerciseList: View {
                         .frame(height: 20)
                 }
             }
-            // The list opens at the top, where the selection starts, so only
-            // changes scroll.
+            // The list opens at the top, so on appearing it only scrolls when
+            // the selection is further down (for example, reopening the editor
+            // of an ended workout).
             .onChange(
-                of: ScrollTarget(exerciseID: session.selectedExerciseID, setCount: session.currentSets.count)
+                of: ScrollTarget(exerciseID: session.selectedExerciseID, setCount: session.currentSets.count),
+                initial: true
             ) { old, new in
+                if old == new, new.exerciseID == ids.first { return }
                 if old.exerciseID == new.exerciseID, old.setCount != new.setCount {
                     guard let last = session.currentSets.last else { return }
                     withAnimation(.snappy) { proxy.scrollTo(last.persistentModelID, anchor: .bottom) }
